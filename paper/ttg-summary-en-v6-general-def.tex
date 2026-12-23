@@ -1,0 +1,653 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% ============================================================================
+% Tense-Transcending Grammars and Self-Observing Transitions:
+% A Self-Contained Research Summary (v6, General-Definition Edition)
+% Classic AMS journal layout (pure black ink, zero decorative boxes)
+% Build: latexmk -norc -xelatex -interaction=nonstopmode ttg-summary-en-v6-general-def.tex
+% ============================================================================
+\documentclass[a4paper,10pt,reqno,twoside]{amsart}
+\usepackage[a4paper,textwidth=148mm,textheight=236mm,centering,
+            headheight=13pt,headsep=15pt,footskip=23pt]{geometry}
+\usepackage{fontspec}
+\usepackage{mathtools}
+\usepackage{unicode-math}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx,array,needspace,etoolbox}
+\usepackage{xcolor,tikz,caption}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setmainfont{STIXTwoText-Regular.otf}[
+  BoldFont=STIXTwoText-Bold.otf,
+  ItalicFont=STIXTwoText-Italic.otf,
+  BoldItalicFont=STIXTwoText-BoldItalic.otf]
+\setmathfont{STIXTwoMath-Regular.otf}
+\setmonofont[Scale=0.86]{lmmono10-regular.otf}
+
+\definecolor{linkink}{HTML}{1A365D}
+\definecolor{citeink}{HTML}{1E463A}
+\definecolor{figline}{HTML}{222222}
+\definecolor{figmuted}{HTML}{666666}
+\definecolor{figshade}{HTML}{F4F4F4}
+
+\usepackage[unicode,colorlinks,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={Tense-Transcending Grammars and Self-Observing Transitions: A Self-Contained Summary (General-Definition Edition)},
+  pdfsubject={Self-contained research summary of TTG and SOT theory with general conceptual definitions (v6)},
+  pdfkeywords={realization system, tense-transcending grammar, self-observing transition, covering refinement, abstract price system, adelic height, simultaneous minimality, fixed-order cumulative grammar, P vs NP, interval partition, relative homology, finite character, Lean 4},
+  linkcolor=linkink,
+  citecolor=citeink,
+  urlcolor=linkink
+}
+\urlstyle{same}
+
+\captionsetup{labelfont={bf},font=small,labelsep=period,
+  justification=raggedright,singlelinecheck=false,margin=0pt,skip=6pt}
+
+\linespread{1.08}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\tabcolsep}{4.8pt}
+\renewcommand{\arraystretch}{1.16}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[2]
+
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.2em,
+  topsep=3pt,itemsep=1.8pt,parsep=0pt,beginpenalty=10000}
+\setlist[itemize]{leftmargin=1.7em,topsep=3pt,itemsep=1.8pt,parsep=0pt,beginpenalty=10000}
+
+% Classic AMS journal title, running headers, and section headings
+\makeatletter
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@14\p@}{}{}
+\renewcommand{\@settitle}{%
+ \begin{center}
+ {\bfseries\fontsize{15.5}{20}\selectfont Tense-Transcending Grammars\\and Self-Observing Transitions\par}
+ \vspace{5pt}
+ {\itshape\fontsize{11.2}{14.5}\selectfont A Self-Contained Summary with General Conceptual Definitions\par}
+ \end{center}}
+
+\def\ps@headings{\ps@empty
+  \def\@evenhead{\normalfont\scriptsize\rlap{\thepage}\hfil
+    TENSE-TRANSCENDING GRAMMARS AND SELF-OBSERVING TRANSITIONS\hfil}%
+  \def\@oddhead{\normalfont\scriptsize\hfil\rightmark\hfil
+    \llap{\thepage}}%
+  \let\@mkboth\markboth}
+\pagestyle{headings}
+\renewcommand{\sectionmark}[1]{%
+  \markboth{TENSE-TRANSCENDING GRAMMARS AND SELF-OBSERVING TRANSITIONS}%
+           {\ifnum\value{section}>0 \thesection.\ \fi\MakeUppercase{#1}}}
+\AtBeginDocument{%
+  \NewCommandCopy{\orig@section}{\section}%
+  \RenewDocumentCommand{\section}{s o m}{%
+    \IfBooleanTF{#1}%
+      {\orig@section*{#3}}%
+      {\IfNoValueTF{#2}%
+        {\orig@section{#3}\sectionmark{#3}}%
+        {\orig@section[#2]{#3}\sectionmark{#2}}}%
+  }%
+}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {1.25\baselineskip \@plus .3\baselineskip \@minus .15\baselineskip}%
+  {.5\baselineskip}{\normalfont\bfseries\centering\large}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {.85\baselineskip \@plus .2\baselineskip \@minus .1\baselineskip}%
+  {.3\baselineskip}{\normalfont\bfseries\normalsize}}
+\makeatother
+
+% Classic unboxed AMS theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{openprob}{Open Problem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newenvironment{mechanism}[1][Proof mechanism]{%
+  \par\addvspace{2.5pt}\noindent\emph{#1.}\enspace\ignorespaces
+}{\par\addvspace{5pt}}
+
+\DeclareRobustCommand{\code}[1]{\ifmmode\text{\normalfont\ttfamily #1}\else{\normalfont\ttfamily #1}\fi}
+\newcommand{\thead}[1]{{\bfseries #1}}
+\newcommand{\defined}[1]{\emph{#1}}
+
+% Notation macros
+\newcommand{\UU}{\mathcal U}
+\newcommand{\JJ}{\mathsf J}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\GG}{\mathfrak G}
+\newcommand{\CG}{\mathfrak C}
+\newcommand{\FG}{\mathfrak F}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Reals}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Cmplx}{\mathbb C}
+\newcommand{\PTime}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\subfin}{\subseteq_{\mathrm{fin}}}
+\DeclareMathOperator{\Sol}{Sol}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\lfp}{lfp}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Min}{Min}
+\DeclareMathOperator{\lk}{lk}
+\DeclareMathOperator{\size}{size}
+\DeclareMathOperator{\mass}{mass}
+\DeclareMathOperator{\covol}{covol}
+
+\title[Tense-Transcending Grammars and Self-Observing Transitions]{Tense-Transcending Grammars and Self-Observing Transitions: A Self-Contained Summary}
+\date{22 December 2026 (aligned with the revised monograph~\cite{ttg-full} and Lean~4.36.0 integrated edition~v6)}
+\subjclass[2020]{03D15, 68Q15, 06F05, 11G50, 05E45, 68V20}
+\keywords{realization system, tense-transcending grammar, self-observing transition, covering refinement, abstract price system, adelic height, simultaneous minimality, fixed-order cumulative grammar, $\PTime$ vs.\ $\NP$, interval partition, relative homology, finite character, Lean~4}
+
+\begin{document}
+
+\begin{abstract}
+In any realization system $(\mathcal S, X, \models)$ pairing partial states $u \in \mathcal S$ with a (possibly empty) space $X$ of admissible global objects, the \emph{tense-transcending grammar} $\JJ_X(u) = \one[\exists x \in X,\, x \models u]$ pulls future global realizability back onto the present partial state, while an ordered branching $(u_0, u_1)$ turns any candidate predicate $\sigma$ into the \emph{$0$-preferring self-observing transition} $\Phi_\sigma(u) = u_{1 - \sigma(u_0)}$, which probes the hypothetical preferred branch $u_0$ and feeds the verdict back into the state update. We summarize a unified mathematical and computational theory governing the passage from local feasibility to global realization across three nested layers of quantification: existence of a witness, simultaneous attainment of pointwise minima, and uniform realization by a single finite syntactic rule.
+
+On the order-theoretic and arithmetic side, finite-support elimination and splitting yield existence, compactness, attained maximum-difference duality, and transfinite greedy selection for abstract price systems under locally finite group actions, together with arbitrarily slow independent two-parameter convergence rates. In the concrete adelic transition system \code{Builds} over a number field, the local-permutation group absorbs $n$ repetitions over $H$ into a single orbit of order $n|H|$ while preserving every fee; this yields an unconditional non-additivity theorem for the pointwise minimum, a pure single-orbit additivity criterion, and non-r.e.\ undecidability of certificate existence for bit-stream filtration levels even at a fixed subgroup.
+
+On the computational and topological side, \emph{fixed-order cumulative grammars} $\CG$ capture deterministic polynomial time, and uniform realization $\XX$ is equivalent to $\PTime = \NP$. Alongside an MSO balanced-separator obstruction, an elementary splicing argument on repeated-row tests strictly extends bounded-treewidth lower bounds to an interval-partition class $\mathcal W_{\mathrm{row}} \supsetneq \mathcal B_{\mathrm{tw}}$ and forces a single common test input under fixed syntax bounds. M\"obius diagonalization and augmented relative homology characterize finite extinction failures, and lifting self-observation to $\CG$ itself shows that $\XX$ is equivalent to finite field-independent rank of the cumulative decision matrix, uniform homological vanishing, pass-set maximality, and finite character. Complete proofs appear in~\cite{ttg-full}; all results except the external MSO composition theorem are verified in Lean~4.36.0 (212 modules, 141,956 declarations). The truth value of $\XX$ remains open.
+\end{abstract}
+
+\maketitle
+
+% ============================================================================
+\section{Introduction: Three Layers of Quantification}\label{sec:intro}
+% ============================================================================
+
+Suppose that every query in a family admits a witness individually. Under what conditions does a single global object satisfy all constraints simultaneously, when does a single object attain the pointwise minimum across all queries at once, and when can a single fixed finite rule produce those answers uniformly across all inputs?
+
+This question arises simultaneously in finite Boolean circuits, in the construction of invariant additive heights on non-cancellative commutative monoids (and adelic models over number fields), and in descriptive complexity on ordered binary strings. Across all of these settings, two complementary primitives organize the passage from partial information to global objects: a \defined{tense-transcending grammar} (\defined{TTG}), which projects global realizability onto each incomplete state, and a \defined{self-observing transition} (\defined{SOT}), which tests a preferred refinement through a candidate predicate and commits the resulting choice into the next state (Section~\ref{sec:foundations}.1). To separate the distinct phenomena involved, we distinguish three nested layers of quantification:
+\begin{enumerate}
+  \item \textbf{Layer~1 (Existence).} Does there exist at least one global object compatible with every constraint---a satisfying completion of a circuit, or an invariant additive height of a price system?
+  \item \textbf{Layer~2 (Simultaneous minimality).} Among all admissible objects, does a \emph{single} object simultaneously achieve the pointwise lower bound forced at each individual query, or do competing lower bounds collide in finite minimal inconsistent bundles?
+  \item \textbf{Layer~3 (Uniform realization).} Rather than constructing a witness or decision procedure per input, does there exist a \emph{single} fixed finite syntactic rule, independent of the input, that realizes the completion predicate $\JJ_F(u)$ across all Boolean circuits $F$ and partial assignments~$u$?
+\end{enumerate}
+
+The theory develops in two parallel branches stemming from a common foundation (Section~\ref{sec:foundations}): an order-theoretic and arithmetic branch covering abstract price systems, adelic heights, repetition absorption, simultaneous minimality, and certificate undecidability (Sections~\ref{sec:pricing}--\ref{sec:minimality}); and a computational and topological branch covering fixed-order cumulative grammars, structural lower bounds beyond bounded treewidth, M\"obius diagonalization, and augmented relative homology (Section~\ref{sec:computation}). Both branches reunite in second-order self-observation (Section~\ref{sec:second-order}), where the single order-theoretic principle of \emph{finite character} holds unconditionally at Layers~1 and~2 via compactness, and becomes equivalent to $\PTime = \NP$ at Layer~3. Figure~\ref{fig:arch} displays this dependency structure.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=figline, rounded corners=1.2pt, fill=figshade,
+              inner sep=4.5pt, align=center, line width=0.5pt},
+  arr/.style={-{Stealth[length=4.5pt]}, line width=0.55pt, draw=figline},
+  dasharr/.style={-{Stealth[length=4.2pt]}, line width=0.5pt, dashed, draw=figmuted}
+]
+  \node[box, minimum width=128mm] (s2) at (0, 0)
+    {\textbf{\S\ref{sec:foundations}\enspace Foundations:} Realization systems, general TTG $\JJ_X$ \& SOT $\Phi_\sigma$, Boolean states \& rigidity};
+
+  \node[box, minimum width=56mm] (s3) at (-36mm, -15mm)
+    {\textbf{\S\ref{sec:pricing}\enspace Price Systems \& Adelic Heights}\\
+     Splitting, duality, \code{Builds} absorption};
+  \node[box, minimum width=56mm] (s4) at (-36mm, -30mm)
+    {\textbf{\S\ref{sec:minimality}\enspace Simultaneous Minimality}\\
+     $\Min_\le(\HH)$, non-additivity, undecidability};
+
+  \node[box, minimum width=56mm] (s5a) at (36mm, -15mm)
+    {\textbf{\S\ref{sec:computation}.1--\ref{sec:computation}.2\enspace Grammars \& Lower Bounds}\\
+     $\CG = \PTime$, $\XX \iff \PTime=\NP$, $\mathcal W_{\mathrm{row}} \supsetneq \mathcal B_{\mathrm{tw}}$};
+  \node[box, minimum width=56mm] (s5b) at (36mm, -30mm)
+    {\textbf{\S\ref{sec:computation}.3\enspace M\"obius \& Relative Homology}\\
+     $\det H_B = \pm 1$, $H_{k-1}(\Delta_B, K_u(B); \ZZ)$};
+
+  \node[box, minimum width=128mm] (s6) at (0, -45mm)
+    {\textbf{\S\ref{sec:second-order}\enspace Second-Order Self-Observation:} Rank $\rk_{\mathbb K}\MM$, gap $\GG$, finite character, Open Problems~1--4};
+
+  \draw[arr] ([xshift=-36mm]s2.south) -- (s3.north);
+  \draw[arr] ([xshift= 36mm]s2.south) -- (s5a.north);
+  \draw[arr] (s3.south) -- (s4.north);
+  \draw[arr] (s5a.south) -- (s5b.north);
+  \draw[arr] (s4.south) -- ([xshift=-36mm]s6.north);
+  \draw[arr] (s5b.south) -- ([xshift= 36mm]s6.north);
+  \draw[dasharr] (s4.east) -- node[above, align=center, font=\scriptsize, text=figmuted, inner sep=1.5pt] {minimal\\[-1.5pt]bundles} (s5b.west);
+\end{tikzpicture}
+\caption{Logical architecture of the theory summarized in this article. Full proofs and auxiliary constructions appear in~\cite{ttg-full}.}
+\label{fig:arch}
+\end{figure}
+
+Every definition, theorem, and notation needed to read this summary is given inline. For the full development, worked examples, and Lean~4 declaration map, see~\cite{ttg-full}.
+
+% ============================================================================
+\section{General Framework, Boolean States, and Combinatorial Rigidity}\label{sec:foundations}
+% ============================================================================
+
+\subsection{Realization systems, general TTGs, and general SOTs}
+
+Before specializing to Boolean circuits, price systems, or grammar classes, we declare the general concepts of a tense-transcending grammar and a self-observing transition in two layers: a \emph{realization system} suffices to define the TTG, while an \emph{ordered branching rule} on states is the exact additional structure needed to define the SOT.
+
+Conceptually, a TTG transcends temporal order by pulling the existence of a closed global object (a completed witness) back into a Boolean verdict at an incomplete present state; an SOT advances the state without an external oracle by testing a hypothetical preferred refinement through a candidate predicate $\sigma$ and feeding the observed verdict back into the actual state update.
+
+\begin{definition}[Realization systems, general TTGs, and general SOTs]\label{def:general-ttg-sot}
+  \leavevmode
+  \begin{enumerate}
+    \item \textup{(Realization system and general TTG)} A \defined{realization system} is a triple $(\mathcal S, X, \models)$ consisting of a set $\mathcal S$ of partial states \textup{(}or observations/commitments\textup{)}, a \emph{possibly empty} set $X$ of admissible global objects, and a realization relation $\models \subseteq X \times \mathcal S$. Write $X(u) \coloneqq \{x \in X : x \models u\}$ for the fiber of global objects compatible with $u \in \mathcal S$. The \defined{tense-transcending grammar} \textup{(}\defined{TTG}\textup{)} of $(\mathcal S, X, \models)$ is the feasibility predicate
+    \begin{equation}\label{eq:general-ttg}
+      \JJ_X(u) \coloneqq \one\bigl[X(u) \ne \varnothing\bigr] = \one\bigl[\exists x \in X,\; x \models u\bigr] \in \{0, 1\}
+      \qquad (u \in \mathcal S).
+    \end{equation}
+    In particular, whenever $\mathcal S$ carries an empty commitment state $\varnothing$ realized by every $x \in X$, $\JJ_X(\varnothing) = \one[X \ne \varnothing]$ captures Layer~1 \textup{(}existence\textup{)}.
+    \item \textup{(Ordered branching and general SOT)} Suppose a state $u \in \mathcal S$ is equipped with an ordered pair of branches $(u_0, u_1) \in \mathcal S \times \mathcal S$, where $u_0$ is the \defined{preferred branch} and $u_1$ is the \defined{fallback branch}. Given any candidate predicate $\sigma \colon \mathcal S \to \{0, 1\}$, the \defined{$0$-preferring self-observing transition} \textup{(}\defined{SOT}\textup{)} at $u$ is
+    \begin{equation}\label{eq:general-sot}
+      \Phi_\sigma(u) \coloneqq u_{1 - \sigma(u_0)}
+      = \begin{cases}
+          u_0, & \text{if } \sigma(u_0) = 1,\\
+          u_1, & \text{if } \sigma(u_0) = 0.
+        \end{cases}
+    \end{equation}
+    We call $(u_0, u_1)$ a \defined{covering refinement} at $u$ if $X(u) = X(u_0) \cup X(u_1)$; disjointness of $X(u_0)$ and $X(u_1)$ is \emph{not} required.
+  \end{enumerate}
+\end{definition}
+
+\begin{proposition}[Universal join identity and feasibility preservation]\label{prop:general-join}
+  Let $(\mathcal S, X, \models)$ be a realization system and $(u_0, u_1)$ an ordered branch pair at $u \in \mathcal S$.
+  \begin{enumerate}
+    \item For \emph{every} candidate predicate $\sigma \colon \mathcal S \to \{0, 1\}$ \textup{(}without assuming $\sigma = \JJ_X$ or $X \ne \varnothing$\textup{)},
+    \begin{equation}\label{eq:general-join}
+      \sigma\bigl(\Phi_\sigma(u)\bigr) = \sigma(u_0) \lor \sigma(u_1).
+    \end{equation}
+    \item Whenever $(u_0, u_1)$ is a covering refinement at~$u$, one has $\JJ_X(u) = \JJ_X(u_0) \lor \JJ_X(u_1)$ and hence $\JJ_X(\Phi_{\JJ_X}(u)) = \JJ_X(u)$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{mechanism}
+  If $\sigma(u_0) = 1$, then $\Phi_\sigma(u) = u_0$ and both sides of~\eqref{eq:general-join} equal~$1$; if $\sigma(u_0) = 0$, then $\Phi_\sigma(u) = u_1$ and both sides equal $\sigma(u_1)$. Under $X(u) = X(u_0) \cup X(u_1)$, $X(u) \ne \varnothing \iff X(u_0) \ne \varnothing \lor X(u_1) \ne \varnothing$, so setting $\sigma = \JJ_X$ in~\eqref{eq:general-join} yields~(ii).
+\end{mechanism}
+
+\begin{remark}[Five instantiations and structural boundaries]\label{rem:general-instances}
+  Definition~\ref{def:general-ttg-sot} unifies all domains in this summary while keeping their structural boundaries explicit:
+  \begin{enumerate}
+    \item \emph{Boolean circuits \textup{(}\S\ref{sec:foundations}.2\textup{)}:} $\mathcal S = \UU_I$, $X = F^{-1}(1)$ \textup{(}possibly empty\textup{)}, $(w \models u) \iff u \preceq w$, and $(u_0, u_1) = (u_{i0}, u_{i1})$ is a \emph{disjoint} covering refinement, well-founded down to completions $\Omega_I$; this well-foundedness combines with~\eqref{eq:general-join} to yield self-return verification \textup{(}\S\ref{sec:second-order}.1\textup{)}.
+    \item \emph{General observation maps \textup{(}\cite{ttg-full}, \S2\textup{)}:} for any map $Z \colon \Omega \to S$ and $F \colon \Omega \to \{0,1\}$, setting $\mathcal S = \Omega$, $X = F^{-1}(1)$, and $(\omega' \models \omega) \iff Z(\omega') = Z(\omega)$ recovers the observation operator $(\JJ_Z F)(\omega) = \bigvee_{Z(\omega')=Z(\omega)} F(\omega')$ as a general TTG without assuming an intrinsic branching rule.
+    \item \emph{Abstract price systems \textup{(}\S\ref{sec:pricing}.1, \S\ref{sec:minimality}\textup{)}:} $\mathcal S = \mathcal P(A \times A \times \Reals)$, $X = \HH_G(R)$ \textup{(}possibly empty\textup{)}, $(h \models \mathcal T) \iff h \in \HH_G(R[\mathcal T])$, giving $\JJ_X(\mathcal T) = \mathsf C_R(\mathcal T)$ for locally finite~$G$. At query $w_i = (x_i, y_i, q_i)$ and its reverse $\bar w_i = (y_i, x_i, -q_i)$, the pair $(\mathcal T_{<i} \cup \{w_i\},\, \mathcal T_{<i} \cup \{\bar w_i\})$ is an \emph{overlapping} covering refinement \textup{(}by the splitting lemma\textup{)}; at transfinite limit stages, compactness \textup{(}finite character\textup{)} replaces finite well-foundedness.
+    \item \emph{Unified compatibility systems \textup{(}\S\ref{sec:second-order}.1\textup{)}:} for $(X, T, C)$ with $\mathcal S = \mathcal P(T)$ and $(x \models D) \iff D \subseteq C(x)$, $(D \cup \{t\},\, D)$ is a \emph{trivial-fallback} covering refinement: $X(D) = X(D \cup \{t\}) \cup X(D)$, and whenever $\JJ_X(D \cup \{t\}) = 0$, falling back to $D$ automatically forces $t \notin C(x)$ for every $x \in X(D)$.
+    \item \emph{Second-order grammar class $\CG$ \textup{(}\S\ref{sec:second-order}.1\textup{)}:} $\JJ^{(2)}_b(D)$ is the general TTG for $\mathcal S = \mathcal P_{\mathrm{fin}}(\FG)$ and $X_b = \{\Gamma_1, \dots, \Gamma_b\}$. By contrast, the dynamic search map $\Phi^{(2)}(n, b) = (n + \MM_{n,b},\, b + 1 - \MM_{n,b})$ is a \emph{budget-relaxation} variant: upon failure at $(n, b)$ it enlarges the candidate pool $b \mapsto b + 1$ rather than refining a partial state.
+  \end{enumerate}
+\end{remark}
+
+\subsection{Boolean information states, order dependence, and combinatorial rigidity}
+
+Specializing Definition~\ref{def:general-ttg-sot} to a finite index set $I$ (typically $\{1,\dots,n\}$), an \defined{information state} $u \in \UU_I \coloneqq \{\ast, 0, 1\}^I$ assigns to each coordinate $i \in I$ either a decided bit in $\{0,1\}$ or the undetermined symbol~$\ast$; a state with no~$\ast$ is a \defined{completion} $w \in \Omega_I \coloneqq \{0,1\}^I$. Write $J(u) \coloneqq \{i \in I : u_i = \ast\}$ and $\dom(u) \coloneqq I \setminus J(u)$. The \defined{extension order} on $\UU_I$ is
+\[
+  u \preceq v \iff \forall i \in I,\quad u_i \ne \ast \implies u_i = v_i.
+\]
+For $i \in J(u)$ and $b \in \{0,1\}$, let $u_{ib}$ denote the state obtained by fixing coordinate $i$ to~$b$. Write $\Omega(u) \coloneqq \{w \in \Omega_I : u \preceq w\}$ and, for a Boolean function (or circuit) $F \colon \Omega_I \to \{0,1\}$, let $\Sol_F(u) \coloneqq \{w \in \Omega(u) : F(w) = 1\}$.
+
+\begin{definition}[Boolean TTG, SOT, and self-substitution]\label{def:ttg-sot}
+  Let $F \colon \Omega_I \to \{0,1\}$.
+  \begin{enumerate}
+    \item The \defined{tense-transcending grammar} (\defined{TTG}) of $F$ is the specialization of~\eqref{eq:general-ttg} to $(\UU_I, F^{-1}(1), \preceq)$:
+    \[
+      \JJ_F(u) \coloneqq \bigvee_{w \succeq u} F(w) = \one\bigl[\Sol_F(u) \ne \varnothing\bigr] \in \{0,1\} \qquad (u \in \UU_I).
+    \]
+    \item Given any candidate predicate $\sigma \colon \UU_I \to \{0,1\}$ and $i \in J(u)$, the \defined{$0$-preferring self-observing transition} (\defined{SOT}) specializes~\eqref{eq:general-sot} to the disjoint covering refinement $(u_{i0}, u_{i1})$:
+    \[
+      \Phi_{\sigma,i}(u) \coloneqq u_{i,\, 1 - \sigma(u_{i0})}.
+    \]
+    Iterating $\Phi_{\sigma,i}$ along a visiting order $\pi$ of $J(u)$ yields the \defined{return point} $E^\pi_\sigma(u) \in \Omega(u)$.
+    \item On a single bit $t$ with parameters $Y$, the \defined{self-substitution} operator is $\mathcal T_t F(Y) \coloneqq F(1 - F(0, Y),\, Y)$.
+  \end{enumerate}
+\end{definition}
+
+The predicate $\JJ_F$ is the unique function on $\UU_I$ agreeing with $F$ on $\Omega_I$ and obeying $\sigma(u) = \sigma(u_{i0}) \lor \sigma(u_{i1})$ for all $i \in J(u)$; moreover, $\mathcal T_t F(Y) = \exists t\, F(t, Y)$ identically. By Proposition~\ref{prop:general-join}(ii), $\sigma = \JJ_F$ preserves feasibility at every step ($\JJ_F(\Phi_{\JJ_F,i}(u)) = \JJ_F(u)$), so every visiting order reaches a satisfying completion whenever $\JJ_F(u) = 1$. Even so, the completion reached depends on the order of queries: for $F(x,y) = x \oplus y$ starting at $(\ast,\ast)$, visiting $x$ first yields $01$ whereas visiting $y$ first yields $10$.
+
+\begin{proposition}[Order dependence, symmetry obstructions, and cube rigidity]\label{prop:foundations}
+  \leavevmode
+  \begin{enumerate}
+    \item \textup{(Reachable return points)} For any $F \colon \Omega_I \to \{0,1\}$ and satisfiable $u \in \UU_I$, the set $\{E^\pi_{\JJ_F}(u) : \pi\}$ of SOT return points equals precisely the set of coordinatewise minimal elements of $\Sol_F(u)$. Consequently, $E^\pi_{\JJ_F}(u)$ is independent of $\pi$ for every satisfiable $u$ if and only if $F^{-1}(1)$ is closed under coordinatewise conjunction \textup{(}AND\textup{)}.
+    \item \textup{(Symmetry obstruction)} No symmetric deterministic rule $d \colon \{0,1\}^2 \to \{0,1\}$ selects a $1$-coordinate from $\{0,1\}$ \textup{(}since symmetry forces $d(0,1) = d(1,0)$\textup{)}, and no coordinate-equivariant return function $E \colon \UU_I \to \Omega_I$ can pick a satisfying completion uniformly across symmetric circuits when $|I| \ge 2$.
+    \item \textup{(Edge-rotation rigidity)} Let $n \ge 2$ and define the order-$4$ map $T \colon \{0,1\}^2 \to \{0,1\}^2$ by $T(p,q) \coloneqq (1-p,\, p \oplus q)$. If $F, G \colon \{0,1\}^n \to \{0,1\}$ satisfy $|F^{-1}(1)| = |G^{-1}(1)|$ and there is a single phase $k \in \{0,1,2,3\}$ such that $(F(x),F(y)) = T^k(G(x),G(y))$ on every oriented edge $x \to y$ of the cube $\{0,1\}^n$ \textup{(}flipping one $0$ to $1$\textup{)}, then $k = 0$ and $F = G$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{mechanism}
+  In~(i), any non-minimal $w \in \Sol_F(u)$ is blocked at the first coordinate where a smaller $w' \in \Sol_F(u)$ has $0$ while $w$ has~$1$; conversely, visiting the $0$-coordinates of a minimal $w$ first forces convergence to~$w$. In~(iii), since $n \ge 2$, some vertex serves as both source and target of oriented edges, immediately excluding $k = 2$ (as $T^2(p,q) = (p, 1-q)$); for $k = 1$, parity of $|F^{-1}(1)| + |G^{-1}(1)|$ forces $F = 1 - G$ everywhere and then $G(x) = 1$ at all $2^n - 1$ non-top vertices, contradicting $|F^{-1}(1)| = |G^{-1}(1)|$ since $2^n - 1 \ge 3$. (For $n = 1$, $T(1,0) = (0,1)$ gives a sharp counterexample.)
+\end{mechanism}
+
+% ============================================================================
+\section{Abstract Price Systems and Adelic Model Heights}\label{sec:pricing}
+% ============================================================================
+
+\subsection{Abstract price systems, attained duality, and rate independence}
+
+Let $(A, +, 0)$ be a commutative monoid \emph{without} assuming cancellation ($a + x = b + x \implies a = b$), and let a group $G$ act on $A$ by monoid automorphisms. For a ternary relation $R \subseteq A \times A \times \Reals$, write $a \xrightarrow{c}_R b$ for $(a,b,c) \in R$, interpreted as a transition from $a$ to $b$ with fee~$c$.
+
+\begin{definition}[Abstract price system]\label{def:price}
+  A relation $R \subseteq A \times A \times \Reals$ is an \defined{abstract price system} over $(A,G)$ if it obeys five axioms:
+  \begin{enumerate}
+    \item \emph{Composition:} $a \xrightarrow{c} b$ and $b \xrightarrow{d} z$ imply $a \xrightarrow{c+d} z$.
+    \item \emph{Background preservation:} $a \xrightarrow{c} b$ implies $a + x \xrightarrow{c} b + x$ for all $x \in A$.
+    \item \emph{Equivariance:} $a \xrightarrow{c} b$ implies $ga \xrightarrow{c} gb$ for all $g \in G$ \textup{(}without assuming $a \xrightarrow{0} ga$\textup{)}.
+    \item \emph{Finite formation:} for every $a \in A$, there exists $c \in \Reals$ with $0 \xrightarrow{c} a$.
+    \item \emph{Free disposal:} $a \xrightarrow{0} 0$ for every $a \in A$.
+  \end{enumerate}
+  We call $R$ \defined{consistent} if $0 \xrightarrow{c}_R 0 \implies c \ge 0$. An \defined{admissible height} is a $G$-invariant monoid homomorphism $h \colon A \to \Reals$ satisfying $h(b) - h(a) \le c$ whenever $a \xrightarrow{c}_R b$; the set of admissible heights is $\HH_G(R)$.
+\end{definition}
+
+When $R$ is consistent, $P_R(a,b) \coloneqq \inf\{c \in \Reals : a \xrightarrow{c}_R b\}$ is finite for all $a,b \in A$ and every $h \in \HH_G(R)$ is nonnegative (by free disposal). A group $G$ is \defined{locally finite} if every finite subset generates a finite subgroup; write $\mathcal F(G)$ for the family of finite subgroups of $G$, and $\Sigma_H a \coloneqq \sum_{g \in H} ga$ for the orbit sum over $H \in \mathcal F(G)$. In geometric settings where monoid laws hold only up to zero-cost rearrangements $x \simeq y$ ($x \xrightarrow{0} y$ and $y \xrightarrow{0} x$), passing to the quotient $A = X/{\simeq}$ reduces directly to Definition~\ref{def:price}.
+
+\begin{theorem}[Duality, compactness, transfinite SOT, and rate independence]\label{thm:price}
+  Let $(A, G, R)$ be an abstract price system with $G$ locally finite.
+  \begin{enumerate}
+    \item \textup{(Existence and attained duality)} $R$ is consistent if and only if $\HH_G(R) \ne \varnothing$. When $R$ is consistent, for all $a, b \in A$ the maximum height difference is attained and equals
+    \begin{equation}\label{eq:duality}
+      \max_{h \in \HH_G(R)} \bigl(h(b) - h(a)\bigr)
+      = \inf_{\substack{H \in \mathcal F(G)\\ n \ge 1}} \frac{P_R(n\Sigma_H a,\; n\Sigma_H b)}{n|H|}
+      \eqqcolon D_G(a,b).
+    \end{equation}
+    In particular, $h(b) - h(a) \le q$ fails for all $h \in \HH_G(R)$ if and only if there is a strict finite certificate $n\Sigma_H b \xrightarrow{c}_R n\Sigma_H a$ with $c < -n|H|q$.
+    \item \textup{(Compactness and transfinite SOT)} A family of upper bounds $\{h(a_i) \le q_i\}_{i \in I}$ is jointly satisfiable in $\HH_G(R)$ if and only if every finite subfamily is consistent. Executing the $0$-preferring SOT of Definition~\ref{def:general-ttg-sot} along any well-ordering $\pi$ of $A \times \QQ$ \textup{(}with overlapping covering branches $h(a) \le q$ and $h(a) \ge q$, probing whether $h(a) \le q$ remains jointly consistent with previously accepted bounds\textup{)} produces an admissible height $\eta_\pi \in \HH_G(R)$ whose rational cut bits are lexicographically minimal and exact even at boundary equalities $\eta_\pi(a) = q$.
+    \item \textup{(Sharpness and independent slow rates)} Local finiteness cannot be dropped: over the free group $F_2$, there exists a consistent price system with $\HH_{F_2}(R) = \varnothing$; for arbitrary groups, an equivalent duality holds via an exchange-augmented relation. Over any infinite locally finite group $G$, the convergence rates of $P_R(n\Sigma_H a, n\Sigma_H b)/(n|H|)$ toward $D_G(a,b)$ as $|H| \to \infty$ and as $n \to \infty$ can be prescribed independently to decay arbitrarily slowly.
+  \end{enumerate}
+\end{theorem}
+
+\begin{mechanism}
+  To adjoin a single inequality $h(b) - h(a) \le q$ (i.e., $a \xrightarrow{q} b$), one closes $R$ under composition, background addition, and $G$-action. Any finite derivation of $0 \xrightarrow{c} 0$ in the extended system uses only finitely many group elements, hence lies inside some $H \in \mathcal F(G)$; summing over $H$ eliminates the newly adjoined transitions into a single original transition $n\Sigma_H b \xrightarrow{c'} n\Sigma_H a$ (\emph{finite-support elimination}). Combining negative derivations for both $a \xrightarrow{q} b$ and $b \xrightarrow{-q} a$ produces a negative cycle $0 \xrightarrow{<0} 0$ in $R$, contradicting consistency (\emph{splitting lemma}). Consequently, the two cuts form an overlapping covering refinement in the sense of Definition~\ref{def:general-ttg-sot}(ii); iterating by well-ordered induction (or Zorn's lemma) decides every rational cut $h(a) \le q$ and yields a height attaining the right-hand side of~\eqref{eq:duality} without invoking additive cancellation or Hahn--Banach separation on vector spaces.
+\end{mechanism}
+
+\subsection{Adelic model heights and repetition absorption}
+
+Fix a number field $K$ with ring of integers $\OO_K$ and a Gaussian model with rank module $W$ ($\dim W = 1$)~\cite{saha,abclean}. For an integral matrix $M \in \operatorname{Mat}_{J \times I}(\OO_K)$, set
+\[
+  \mass_j(M) \coloneqq \sum_{i \in I} \max_{\sigma : K \hookrightarrow \Cmplx} |\sigma(M_{ji})|,
+  \qquad
+  \size(M) \coloneqq \sum_{j \in J} \log\bigl(1 + \mass_j(M)\bigr).
+\]
+At each finite prime $\mathfrak p$ with weight $w_{\mathfrak p} \coloneqq (\log N\mathfrak p)/[K:\QQ]$ and depth-$n$ ball $B_{\mathfrak p,n}^I \coloneqq \pi_{\mathfrak p}^n \mathfrak o_{\mathfrak p}^I$, compatible integral lattices $L_{\mathfrak p,n}(A)$ for definable subspaces $(I, A)$ ($A \subseteq W^I$) determine the local index $i_{\mathfrak p,n}(M, A) \coloneqq \operatorname{length}_{\mathfrak p}\bigl(L_{\mathfrak p,n}(MA) / (ML_{\mathfrak p,n}(A) + B_{\mathfrak p,n}^J)\bigr)$ and truncated global index $I_{S,n}(M,A) \coloneqq \sum_{\mathfrak p \in S} w_{\mathfrak p} i_{\mathfrak p,n}(M,A)$.
+
+\begin{definition}[Adelic height and the \code{Builds} transition system]\label{def:adelic}
+  On the collection $\DD$ of definable subspaces $(I, A)$ generated under linear images, sums, and inverse images, an \defined{adelic height} is a map $\eta \colon \DD \to \Reals$ satisfying, for all $A, B \in \DD$, local coordinate permutations $g \in G \coloneqq \code{LocalPerm}$ (modifying finitely many sites), integral matrices $M$, finite prime sets $S$, and depths $n \ge 0$,
+  \begin{equation}\label{eq:adelic-laws}
+    \eta(A \oplus B) = \eta(A) + \eta(B),
+    \qquad
+    \eta(gA) = \eta(A),
+    \qquad
+    \eta(A \cap \ker M) + I_{S,n}(M, A) \le \eta(A) + \size(M).
+  \end{equation}
+  Given a local log-volume family $\Lambda$ over $K$, the concrete transition system $R_\Lambda = \code{Builds}$ on $\DD$ is generated by direct-sum rearrangements, local permutations, and the matrix/lattice inequalities of~\eqref{eq:adelic-laws}. For $H \in \mathcal F(G)$, write $U_H(A) \coloneqq \bigoplus_{g \in H} gA$ and $R_{A,B}(H,m) \coloneqq P_{R_\Lambda}(m U_H(A),\, m U_H(B)) / (m|H|)$.
+\end{definition}
+
+Over $\QQ$, the classical logarithmic Schmidt height $\eta_{\mathrm{cl}}(A) = \log \covol(A \cap \ZZ^I)$ obeys the exact covolume identity $\eta_{\mathrm{cl}}(A \cap \ker M) + I(M, A) + \eta_{\mathrm{cl}}(MA) = \eta_{\mathrm{cl}}(A) + \log \mathcal J$ (where $\mathcal J$ is the product of nonzero singular values of $M|_A$), from which the third law of~\eqref{eq:adelic-laws} follows via Hadamard's inequality $\log \mathcal J \le \size(M)$. Passing to the metric ultrapower of filtrations yields the maximal Lipschitz height via the Pasch--Hausdorff envelope. Applying Theorem~\ref{thm:price} to the quotient price system of \code{Builds} produces both existence and a sharp contrast with the abstract two-parameter delays of Theorem~\ref{thm:price}(iii).
+
+\begin{theorem}[Adelic models and repetition absorption]\label{thm:adelic}
+  Let $K$ be a number field and $\Lambda$ a local log-volume family over $K$ with $R_\Lambda = \code{Builds}$ and $G = \code{LocalPerm}$.
+  \begin{enumerate}
+    \item \textup{(Existence)} Taking as its sole arithmetic input the Hadamard consistency bound $0_\varnothing \xrightarrow{c}_{R_\Lambda} 0_\varnothing \implies c \ge 0$, splitting and well-ordered rational cuts construct an adelic model over $K$ whose height $\eta \colon \DD \to \Reals$ satisfies~\eqref{eq:adelic-laws} together with all \code{Builds} transition bounds.
+    \item \textup{(Repetition absorption)} For all $A, B \in \DD$, every $H \in \mathcal F(G)$, and every integer $n \ge 1$, there exists a finite subgroup $T \ge H$ with $|T| = n|H|$ such that, for every fee $c \in \Reals$,
+    \begin{equation}\label{eq:absorption}
+      n U_H(A) \xrightarrow{c}_{R_\Lambda} n U_H(B)
+      \quad\Longleftrightarrow\quad
+      U_T(A) \xrightarrow{c}_{R_\Lambda} U_T(B).
+    \end{equation}
+    Consequently, single-repetition orbit sums preserve the copy budget $n|H|$, yield $\inf_T R_{A,B}(T, m) = D_G(A, B)$ over $T \in \mathcal F(G)$ for every fixed $m \ge 1$, and rule out independent repetition delays.
+    \item \textup{(Explicit derivation-trace bound)} From any negative derivation in the quotient system using $d$ comparisons supported on a finite site set $I$ \textup{(}with $M_I$ sites in the closed support\textup{)}, one obtains an explicit single-repetition certificate over a subgroup $T$ with $|T| \le d \cdot M_I!$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{mechanism}
+  Because $A, B$ and every element of $H$ touch only finitely many coordinate sites, the infinite site set supplies a \emph{fresh stabilizing site} outside the support of $H$, $A$, and~$B$. Permuting $n$ disjoint copies of the active support onto fresh coordinates commutes with $H$ and generates a subgroup $T \cong H \times (\ZZ/n\ZZ)$ of exact order $n|H|$ whose single orbit sum $U_T$ is zero-cost isomorphic in \code{Builds} to $n U_H$, proving~\eqref{eq:absorption}.
+\end{mechanism}
+
+% ============================================================================
+\section{Simultaneous Minimality, Non-Additivity, and Undecidability}\label{sec:minimality}
+% ============================================================================
+
+Turning to Layer~2, let $(A, G, \RR)$ be a consistent abstract price system with $G$ locally finite, put $\HH \coloneqq \HH_G(\RR)$, and define the \defined{pointwise minimum} and \defined{additivity defect} by
+\[
+  m(a) \coloneqq \min_{h \in \HH} h(a) = -D_G(a, 0),
+  \qquad
+  \Delta(a,b) \coloneqq m(a+b) - m(a) - m(b) \ge 0.
+\]
+For each well-ordering $\pi \in \Pi$ of $A \times \QQ$, let $\eta_\pi \in \HH$ be the height returned by the $0$-preferring SOT (Theorem~\ref{thm:price}(ii)). At query $t = (a,q)$, let $\JJ_{u^\pi_t}(t) \in \{0,1\}$ test whether $h(a) \le q$ is jointly consistent with the bounds accepted prior to~$t$, and let $\JJ_\varnothing(t) \in \{0,1\}$ test whether $h(a) \le q$ is individually consistent (i.e., $m(a) \le q$). A finite set $B \subfin A \times \QQ$ is a \defined{minimal inconsistent bundle} if $B$ is jointly unsatisfiable in $\HH$ while every proper subset $B' \subsetneq B$ is jointly satisfiable.
+
+\begin{theorem}[Simultaneous minimality and minimal heights]\label{thm:sim-min}
+  Let $(A, G, \RR)$ be a consistent abstract price system with $G$ locally finite.
+  \begin{enumerate}
+    \item \textup{(Six-way equivalence)} The following are equivalent: \textup{(a)}~$\Delta \equiv 0$; \textup{(b)}~$m \in \HH$; \textup{(c)}~$\HH$ has a pointwise minimum; \textup{(d)}~$\JJ_{u^\pi_t} = \JJ_\varnothing$ for some $\pi \in \Pi$; \textup{(e)}~$\JJ_{u^\pi_t} = \JJ_\varnothing$ for every $\pi \in \Pi$; \textup{(f)}~$\eta_\pi = \eta_\tau$ for all $\pi,\tau \in \Pi$.
+    \item \textup{(Exact SOT range)} The SOT outputs coincide with the pointwise minimal heights,
+    \[
+      \{\eta_\pi : \pi \in \Pi\} = \Min_\le(\HH),
+    \]
+    and every $h \in \HH$ dominates some $\eta_\pi$ \textup{(}directly extending Proposition~\ref{prop:foundations}(i) to transfinite price systems\textup{)}.
+    \item \textup{(Minimal inconsistent bundles)} At any query $t$, one has $\JJ_\varnothing(t) - \JJ_{u^\pi_t}(t) = 1$ if and only if $t$ completes a finite minimal inconsistent bundle $B$ of cardinality $|B| \ge 2$ whose other members were all accepted before~$t$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{mechanism}
+  If $h \in \HH$ fails to be minimal, choosing $h' \in \HH$ with $h' \le h$ and $h'(a) < q < h(a)$ shows that every well-ordering $\pi$ visits $(a,q)$ before rejecting all bounds satisfied by~$h'$, preventing $\eta_\pi = h$; conversely, for minimal $h \in \Min_\le(\HH)$, placing all queries $(a,q)$ with $h(a) \le q$ first forces $\eta_\pi \le h$ and hence $\eta_\pi = h$. Part~(iii) extracts a minimal unsatisfiable subset of $Z_{<t} \cup \{t\}$ via compactness (Theorem~\ref{thm:price}(ii)).
+\end{mechanism}
+
+For a Boolean function $F$, encoding completions as admissible heights gives a Boolean minimal-height model $\HH_F$ in which simultaneous minimality always holds ($m \in \HH_F$). In sharp contrast, \code{Builds} violates simultaneous minimality unconditionally. For $A \in \DD$ and $q \in \Reals$, write $\mathcal D_\Lambda(A, q)$ for the single-orbit strict certificate predicate $\exists T \in \mathcal F(G)\,\exists c < -|T|q,\; U_T(A) \xrightarrow{c}_{R_\Lambda} 0_\varnothing$ (which by Theorems~\ref{thm:price}(i) and~\ref{thm:adelic}(ii) is equivalent to $q < m(A)$).
+
+\begin{theorem}[Non-additivity in \code{Builds}, transition criterion, and undecidability]\label{thm:builds-nonadd}
+  \leavevmode
+  \begin{enumerate}
+    \item \textup{(Unconditional non-additivity)} Over $K = \QQ$, there exist a local log-volume family $J'$ and definable graph subspaces $A, B \in \DD$ in \code{Builds} satisfying $m(A \oplus B) > m(A) + m(B)$.
+    \item \textup{(Pure transition criterion)} For any prescribed local log-volume family $\Lambda$ over a number field and any $A, B \in \DD$, additivity $m(A \oplus B) = m(A) + m(B)$ holds if and only if
+    \begin{equation}\label{eq:add-crit}
+      \forall q, r \in \QQ,\qquad
+      \mathcal D_\Lambda(A \oplus B,\, q+r) \implies \mathcal D_\Lambda(A, q) \lor \mathcal D_\Lambda(B, r),
+    \end{equation}
+    and equivalently if and only if no pair of rational upper bounds $h(A) \le q$ and $h(B) \le r$ reverses acceptance when their query order is swapped.
+    \item \textup{(Bit-stream undecidability at a fixed subgroup)} Over $K = \QQ$, there exist a family $\Lambda$, a definable subspace $A$, a rational $q > 0$, and a primitive recursive sequence of bit streams $(u_e)_{e \in \NN}$ representing real filtration levels $\tau(u_e) \in [0,1]$ such that $\{e \in \NN : \mathcal D_\Lambda(A_{\tau(u_e)}, q)\}$ is not recursively enumerable. Moreover, undecidability persists even when the finite subgroup $T \in \mathcal F(G)$ witnessing the certificate is fixed in advance.
+  \end{enumerate}
+\end{theorem}
+
+\begin{mechanism}
+  Part~(i) constructs $J'$ as a three-component mixture with weight $\lambda_0 = 12/25$ combining two low-cost rank tails with a sharp Hadamard component that forces a positive lower bound on $A \oplus B$ while permitting $A$ and $B$ individually to drop below half the threshold. Part~(ii) follows immediately from $\mathcal D_\Lambda(X, q) \iff q < m(X)$ and density of $\QQ$ in~$\Reals$. Part~(iii) embeds the complement of the halting problem into a dyadic threshold $\tau(u_e)$ that remains at a positive-height slice $A$ if Turing machine $e$ diverges, and drops to a zero-height slice if $e$ halts; since a single subgroup $T$ already certifies $q < m(A)$, deciding certificate existence even for that fixed $T$ would decide halting.
+\end{mechanism}
+
+% ============================================================================
+\section{Fixed-Order Grammars, Lower Bounds, and Topology of Failure}\label{sec:computation}
+% ============================================================================
+
+\subsection{Fixed-order cumulative grammars and \texorpdfstring{$\XX \iff \PTime = \NP$}{X <=> P = NP}}
+
+Encode each binary string $x = x_1\dots x_{|x|} \in \{0,1\}^\ast$ ($N \coloneqq |x| + 2$) as the ordered finite structure $\mathfrak A_x \coloneqq (\{0,\dots,N-1\},\, <,\, =,\, \min,\, \max,\, I_1)$, where $I_1(v)$ holds iff $1 \le v \le |x|$ and $x_v = 1$. Fix a standard prefix-free binary encoding $x = \langle F, u \rangle$ of acyclic Boolean circuits $F$ and partial assignments $u \in \UU_n$ (malformed strings totalized to~$0$).
+
+\begin{definition}[Fixed-order cumulative grammar and uniform realization $\XX$]\label{def:grammar}
+  A \defined{fixed-order cumulative grammar} $\Gamma \in \CG$ is a finite syntactic tuple $\Gamma = ((P_j, a_j, \varphi_j)_{1 \le j \le m},\, \psi)$, independent of the input $x$, consisting of relation symbols $P_1, \dots, P_m$ of fixed arities $a_j \in \NN_0$, first-order update formulae $\varphi_j(\bar v)$ in which every occurrence of $P_1, \dots, P_m$ is \emph{positive}, and a first-order readout sentence~$\psi$. Starting from $P_j^0 = \varnothing$, synchronous accumulation
+  \[
+    P_j^{t+1} \coloneqq P_j^t \cup \{\bar v \in X_x^{a_j} : (\mathfrak A_x, \mathbf P^t) \models \varphi_j(\bar v)\}
+  \]
+  stabilizes at the \defined{computational fixed point} $\mathbf P_\Gamma^\infty(x) = \lfp G_{\Gamma,x}$, producing output bit $r_\Gamma(x) \coloneqq \one[(\mathfrak A_x, \mathbf P_\Gamma^\infty(x)) \models \psi]$.
+  On encoded pairs $\langle F, u \rangle$, define the \defined{semantic operator} $(\mathcal S r)(F, u) \coloneqq F(u)$ if $u \in \Omega_n$ and $r(F, u_0) \lor r(F, u_1)$ if $u \notin \Omega_n$ \textup{(}splitting on the leftmost free bit\textup{)}. The \defined{uniform realization principle} $\XX$ asserts that there exists a single $\Gamma \in \CG$ satisfying $\mathcal S r_\Gamma = r_\Gamma$ on all valid $(F, u)$ and $r_\Gamma(x) = 0$ on malformed strings.
+\end{definition}
+
+Note that Definition~\ref{def:grammar} imposes no explicit time or space bound; polynomial time emerges purely from the polynomial tuple universe $\sum_{j=1}^m N^{a_j}$.
+
+\begin{theorem}[$\PTime$-capture, $\XX \iff \PTime = \NP$, and return relations]\label{thm:grammar}
+  \leavevmode
+  \begin{enumerate}
+    \item \textup{(Exact capture of $\PTime$)} A bit function $f \colon \{0,1\}^\ast \to \{0,1\}$ is computable in deterministic polynomial time if and only if $f = r_\Gamma$ for some $\Gamma \in \CG$ \textup{(}the ordered-string Immerman--Vardi theorem~\cite{immerman,vardi}\textup{)}.
+    \item \textup{(Nine-way equivalence)} The uniform realization principle $\XX$ is equivalent to $\PTime = \NP$, and also to each of the following: a single $\Gamma \in \CG$ computes $\JJ_F(u)$ uniformly; a polynomial-time weak choice rule exists; the unselected-branch discrepancy $\Delta_{r_\Gamma}(F,u) \coloneqq \max(0, r_\Gamma(F, u_{1 - r_\Gamma(F,u_0)}) - r_\Gamma(F,u))$ vanishes identically; some $\Gamma \in \CG$ realizes an axiomatic return relation $\sim_F \subseteq \UU_n \times \UU_n$ obeying reflexivity/symmetry/transitivity, extension preservation, completion separation, and child selection; a self-preserving bit-extraction function is correct; or the finite-pool bounded-depth common-failure criterion~\textup{(B)} fails.
+  \end{enumerate}
+\end{theorem}
+
+\begin{mechanism}
+  Since $\mathbf P^t$ grows monotonically inside $\bigsqcup_j X_x^{a_j}$, stabilization takes $O_\Gamma(N^{\max_j a_j})$ steps, each evaluable in polynomial time; conversely, positive FO updates encode Turing machine tableaux over the linear order~$<$ (part~(i)). Since $\JJ_F$ is the unique fixed point of $\mathcal S$, $\XX$ asserts $\JJ_F(u) \in \PTime$, which is equivalent to $\mathrm{CIRCUIT\text{-}SAT} \in \PTime$ and hence $\PTime = \NP$ via standard self-reducibility and uniform circuit unrolling of $\NP$ verifiers (part~(ii)).
+\end{mechanism}
+
+\subsection{Structural lower bounds strictly beyond bounded treewidth}
+
+For a grammar $C \in \CG$ on input $x$, its \defined{record graph} $G_C(x)$ has vertex set $X_x$ with edges connecting pairs of vertices co-occurring in some stabilized relation tuple of $\mathbf P_C^\infty(x)$ (together with $1$-dimensional successor edges). Let $\mathcal B_{\mathrm{tw}} \subseteq \CG$ denote the class of grammar presentations whose record graphs have uniformly bounded treewidth across all valid queries.
+
+To obtain lower bounds independent of monadic second-order logic (MSO), fix integers $p \ge 2$ and $t \ge 1$. A \defined{repeated-row test} is a circuit $D$ on $pt + 1$ variables evaluating whether the $p$ blocks of length $t$ are identical (ignoring an auxiliary flag bit). For $x \in \{0,1\}^t$, write $x^{[p]}$ for the $p$-fold repetition of $x$, and let $\lambda_C(D, x)$ be the minimum number of intervals into which the domain of $\langle D, x^{[p]} \rangle$ can be partitioned into left, right, and boundary pieces so that no stabilized record tuple crosses directly between left and right while one intact copy of $x$ remains in the left part and another in the right part. Define $\mathcal W_{\mathrm{row}} \subseteq \CG$ to be the class of presentations for which $\lambda_C(D, x)$ is bounded by a constant $k_C$ on repeated-row test inputs. Also let $\kappa(C)$ bound the number of records, maximum arity, and quantifier ranks of all formulae of~$C$.
+
+\begin{theorem}[Balanced separators, interval partitions, and uniform common inputs]\label{thm:lower-bounds}
+  \leavevmode
+  \begin{enumerate}
+    \item \textup{(MSO balanced-separator obstruction)} Assuming the Feferman--Vaught composition theorem for MSO~\cite{feferman-vaught}, no grammar $C \in \CG$ deciding string-encoded transpose-equality circuits $\{F_{X,Y}\}$ can have balanced separators of constant size $k$ in $G_C(F_{X,Y})$ on a non-vanishing fraction of $X \in \{0,1\}^{n \times n}$. Thus unary-record, bounded-distance, and uniformly bounded-treewidth grammars cannot realize~$\XX$.
+    \item \textup{(Elementary extension beyond bounded treewidth)} Independently of MSO composition, one has the strict inclusion
+    \[
+      \mathcal B_{\mathrm{tw}} \subsetneq \mathcal W_{\mathrm{row}},
+    \]
+    yet no grammar $C \in \mathcal W_{\mathrm{row}}$ matches every repeated-row test circuit, and hence none answers every valid TTG query correctly.
+    \item \textup{(Single common input under bounded syntax)} For every $q, k \ge 0$ and $p \ge 2$, there exist a single length $t \ge 1$, test circuit $D$, and row $x \in \{0,1\}^t$ such that every grammar $C \in \CG$ with $\kappa(C) \le q$ matching $D$ on all data satisfies $\lambda_C(D, x) > k$ on that same input.
+  \end{enumerate}
+\end{theorem}
+
+\begin{mechanism}
+  For~(ii), given $C \in \mathcal B_{\mathrm{tw}}$ of treewidth $w$, rooting a tree decomposition on $p = w + 2$ rows and eliminating vertices in order of decreasing highest-bag depth isolates the first fully eliminated row behind a separator $S$ of size at most~$w$, bounding the resulting interval count $\lambda_C$ solely in terms of~$w$; strictness follows by adding a dense binary clique inside a single row (unbounded treewidth, bounded $\lambda_C$). Exclusion of $\mathcal W_{\mathrm{row}}$ uses an elementary \emph{splicing lemma}: if $C$ accepts both $x^{[p]}$ and $y^{[p]}$ with identical bounded boundary profiles across a $k$-interval cut, splicing the left part of $x^{[p]}$ with the right part of $y^{[p]}$ preserves the positive-FO least fixed point and acceptance, forcing $x = y$; since there are only $B_C^{O(k)} t^{2k}$ boundary profiles against $2^t$ rows, matching fails for large~$t$. Quantifying $B_C$ uniformly by the syntax bound $\kappa(C) \le q$ via a finite FO cover yields the single common input of~(iii).
+\end{mechanism}
+
+\subsection{M\"obius integer diagonalization and augmented relative homology}
+
+Fix a Boolean circuit $F$ on $n$ variables. Let $L$ be the lattice of solution sets $\{\Sol_F(u) : u \in \UU_n\}$ ordered by inclusion (with bottom element $\varnothing$), and let $\mu_L$ be its M\"obius function~\cite{rota}. For a satisfiable state $u$ and nonempty consistent literal set $B$ of size $k = |B| \ge 1$, write $J_u(R) \coloneqq \JJ_F(u \sqcup R)$ for $R \subseteq B$, let $\Delta_B$ be the full $(k-1)$-simplex on $B$, and let $K_u(B) \coloneqq \{R \subseteq B : J_u(R) = 1\}$ be the induced feasibility complex. Call $B$ a \defined{minimal extinction set} ($B \in \partial_F(u)$) if $J_u(B) = 0$ while $J_u(R) = 1$ for every $R \subsetneq B$ (i.e., $K_u(B) = \partial \Delta_B$). Define the $(2^k - 1) \times (2^k - 1)$ integer matrix $H_B$ indexed by proper subsets $P, Q \subsetneq B$ via $H_B(P, Q) \coloneqq J_u(P \cup Q) - J_u(B)$.
+
+\begin{theorem}[Integer diagonalization, unit determinants, and relative homology]\label{thm:topology}
+  \leavevmode
+  \begin{enumerate}
+    \item \textup{(Unimodular diagonalization)} A single unimodular map $g \in \operatorname{GL}(\ZZ^{\UU_n})$ simultaneously diagonalizes every $k$-ary joint TTG tensor $T_F(u_1,\dots,u_k) \coloneqq \JJ_F(u_1 \sqcup \dots \sqcup u_k)$ with diagonal entries $c_a = -\mu_L(\varnothing, a)$ \textup{(}$a \in L \setminus \{\varnothing\}$\textup{)}.
+    \item \textup{(Determinant and top relative homology)} For every satisfiable $u$ and nonempty consistent literal set $B$ of size $k \ge 1$,
+    \[
+      \det H_B = \prod_{R \subsetneq B} \bigl(-\widetilde\chi(\lk_{K_u(B)}(R))\bigr),
+    \]
+    and the following are equivalent: \textup{(a)}~$B \in \partial_F(u)$; \textup{(b)}~$|\det H_B| = 1$ \textup{(}specifically $+1$ if $k=1$, $-1$ if $k \ge 2$, and $0$ otherwise\textup{)}; \textup{(c)}~$H_{k-1}(\Delta_B, K_u(B); \ZZ) \cong \ZZ$ \textup{(}torsion-free, surviving modulo every prime power $p^q$\textup{)}.
+    \item \textup{(Return-error identity and complexity separation)} For any completion $z \in \Omega(u)$ with newly fixed literal set $D_z$, setting $\OO_F(u, z) \coloneqq \bigoplus_{\varnothing \ne B \subseteq D_z} H_{|B|-1}(\Delta_B, K_u(B); \ZZ)$ gives
+    \[
+      \JJ_F(u) - F(z) = \max_{\varnothing \ne B \subseteq D_z} |\det H_B| = \one\bigl[\OO_F(u, z) \ne 0\bigr].
+    \]
+    Summing over all induced subcomplexes $B \subseteq D_z$ is unavoidable \textup{(}adjoining one irrelevant literal converts $K_u(B) \cong S^{k-2}$ into a contractible cone\textup{)}. Moreover, structural size and computational cost separate in both directions: any $\NP$-complete instance embeds into $H_2$ of a $3$-vertex triangle, while the linear-time disjunction $x_1 \lor \dots \lor x_n$ generates a $(2^n-1) \times (2^n-1)$ unit-determinant matrix $H_B$.
+  \end{enumerate}
+\end{theorem}
+
+% ============================================================================
+\section{Second-Order Self-Observation, Open Problems, and Verification}\label{sec:second-order}
+% ============================================================================
+
+\subsection{Second-order TTG, field-independent rank, and finite character}
+
+Fix enumerations $\CG = \{\Gamma_1, \Gamma_2, \dots\}$ and $\FG = \{F_1, F_2, \dots\}$ of all fixed-order cumulative grammars and all finite Boolean circuits, and put $D_n \coloneqq \{F_1, \dots, F_n\}$ ($D_0 = \varnothing$). Write $r_j(F, u) \coloneqq r_{\Gamma_j}(F, u)$ and let $E_j(F, u)$ be the leftmost $0$-preferring SOT return point of~$r_j$. Correctness of $\Gamma_j$ on $F$ can be checked without knowing $\JJ_F$ in advance via the \defined{self-return verifier}
+\[
+  V(F, \Gamma_j) \coloneqq \prod_{u \in \UU_F} \bigl(1 - |r_j(F, u) - F(E_j(F, u))|\bigr) \in \{0, 1\},
+\]
+which satisfies $V(F, \Gamma_j) = 1 \iff r_j(F, \cdot) = \JJ_F$. Define the \defined{pass set} $T_\Gamma \coloneqq \{F \in \FG : V(F, \Gamma) = 1\}$, the \defined{second-order TTG} $\JJ^{(2)}_b(D) \coloneqq \one[\exists j \le b,\, D \subseteq T_{\Gamma_j}]$ for $D \subfin \FG$, and the passing complex $K_b \coloneqq \{D \subfin \FG : \JJ^{(2)}_b(D) = 1\}$. Because any finite circuit list $D_n$ can be hardcoded into a first-order readout sentence, the minimal passing index $m_n \coloneqq \min\{b \ge 1 : \JJ^{(2)}_b(D_n) = 1\}$ is finite for every $n \ge 0$. Set
+\[
+  \MM_{n,b} \coloneqq \JJ^{(2)}_b(D_n) = \one[m_n \le b],
+  \qquad
+  \delta_n \coloneqq \one[m_{n+1} > m_n],
+  \qquad
+  \GG \coloneqq \inf_{n \ge 0} \sup_{b \ge 1} \MM_{n,b} - \sup_{b \ge 1} \inf_{n \ge 0} \MM_{n,b},
+\]
+and define the associated \defined{second-order SOT} (budget-relaxation variant, Remark~\ref{rem:general-instances}(v)) by $\Phi^{(2)}(n, b) \coloneqq (n + \MM_{n,b},\; b + 1 - \MM_{n,b})$. Note that $\inf_n \sup_b \MM_{n,b} = 1$ holds unconditionally, so the \defined{realization gap} $\GG \in \{0,1\}$ measures precisely the failure of quantifier exchange between per-list realizability ($\forall n\,\exists b$) and global uniform realization ($\exists b\,\forall n$, i.e.,~$\XX$).
+
+\begin{theorem}[Field-independent rank, uniform vanishing, and finite character]\label{thm:second-order}
+  \leavevmode
+  \begin{enumerate}
+    \item \textup{(Field-independent rank)} For every field $\mathbb K$ and every $N \ge 0$, the first $N$ rows of $\MM$ have exact rank
+    \[
+      \rk_{\mathbb K} \MM^{(N)} = 1 + \sum_{n=0}^{N-1} \delta_n.
+    \]
+    \item \textup{(Record preservation)} Across every grammar replacement $m_n < m_{n+1}$, all outputs, transitions, and return points on already-passed circuits $F_1, \dots, F_n$ remain strictly invariant.
+    \item \textup{(Seven-way equivalence for $\XX$)} The principle $\XX$ \textup{(}equivalently $\PTime = \NP$\textup{)} is equivalent to each of the following seven statements:
+    \begin{itemize}
+      \item[\textup{(a)}] $\sup_n m_n < \infty$ \textup{(}equivalently $\sum_{n=0}^\infty \delta_n < \infty$\textup{)};
+      \item[\textup{(b)}] $\rk_{\mathbb K} \MM < \infty$ over some \textup{(}equivalently every\textup{)} field $\mathbb K$;
+      \item[\textup{(c)}] the realization gap vanishes \textup{(}$\GG = 0$\textup{)};
+      \item[\textup{(d)}] the top relative homology obstructions $H_{|B|-1}(\Delta_B, K_b[B]; \ZZ)$ vanish uniformly at some finite stage $b$ \textup{(}whereas every fixed finite $B$ vanishes individually at large~$b$\textup{)};
+      \item[\textup{(e)}] the pass-set family $\{T_\Gamma : \Gamma \in \CG\}$ possesses an inclusion-maximal element;
+      \item[\textup{(f)}] the passage system $J(D) = \one[\exists \Gamma \in \CG,\, D \subseteq T_\Gamma]$ has \emph{finite character} \textup{(}every subset whose finite subsets belong to $J$ belongs to~$J$\textup{)};
+      \item[\textup{(g)}] the second-order SOT $\Phi^{(2)}$ performs only finitely many grammar replacements.
+    \end{itemize}
+  \end{enumerate}
+\end{theorem}
+
+\begin{mechanism}
+  Each increase $m_{n+1} > m_n$ enlarges a unit upper-triangular $0$--$1$ staircase minor of $\MM$ with determinant~$1$, invertible over every field $\mathbb K$, proving~(i). In~(iii), any grammar $\Gamma$ missing a circuit $F_0 \notin T_\Gamma$ can be patched in its first-order readout $\psi$ to hardcode $\JJ_{F_0}$ on prefix~$F_0$ without disturbing any $F \in T_\Gamma$, forcing every maximal pass set to equal $\FG$ (yielding~(e)). Finite character is the exact hypothesis of the Teichm\"uller--Tukey lemma~\cite{tukey}, recast here as well-ordered $0$-preferring SOT selection with trivial-fallback cover (Remark~\ref{rem:general-instances}(iv)); Table~\ref{tab:layers} contrasts its behavior across all three layers.
+\end{mechanism}
+
+\begin{table}[htbp]
+\centering
+\caption{Passage from finite queries to global realization across the three quantification layers.}
+\label{tab:layers}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{24mm}>{\raggedright\arraybackslash}p{24mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\thead{Layer} & \thead{TTG} & \thead{SOT} & \thead{Branching type, finite character, and closure} \\
+\midrule
+One circuit (Layer~1) & $\JJ_F(u)$ & $\Phi_{\JJ_F, i}(u)$ & Disjoint cover, well-founded; $\Omega_n$ finite, $\JJ_F$ global min in $\HH_F$. \\
+Price system (Layers~1--2) & $\mathsf C_R(\mathcal T),\ \JJ_{u^\pi_t}$ & Transfinite $\eta_\pi$ & Overlapping cover (splitting); compactness yields $\Min_\le(\HH)$, yet $m \notin \HH$ in \code{Builds}. \\
+Full class $\CG$ (Layer~3) & $\JJ^{(2)}_b(D),\ J(D)$ & $\Phi^{(2)}$ (relaxation) & Finite lists always patch ($\forall n\,\exists b$); finite character of $J$ is equivalent to $\XX \iff \PTime = \NP$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Open problems}
+
+\begin{openprob}[Uniform realization and the realization gap]
+  Does there exist a single fixed-order cumulative grammar $\Gamma \in \CG$ satisfying $\mathcal S r_\Gamma = r_\Gamma$ on all valid Boolean circuits and partial assignments \textup{(}equivalently, does $\PTime = \NP$, $\GG = 0$, or $\rk_{\mathbb K} \MM < \infty$ hold\textup{)}?
+\end{openprob}
+
+\begin{openprob}[Effective adelic bounds and exact-rational decidability]
+  After normalizing repetitions to $n = 1$ via Theorem~\ref{thm:adelic}(ii), given explicit data $(\Lambda, A, B, \varepsilon)$ without a pre-supplied negative derivation, does there exist an effective bound $f(\Lambda, A, B, \varepsilon)$ guaranteeing a finite subgroup $T \in \mathcal F(G)$ with $|T| \le f(\Lambda, A, B, \varepsilon)$ and $R_{A,B}(T, 1) < D_G(A, B) + \varepsilon$? Moreover, is $\mathcal D_\Lambda(A_s, q)$ decidable when $s \in \QQ$ is supplied explicitly as a rational fraction $a/b$ rather than as an approximation bit stream?
+\end{openprob}
+
+\begin{openprob}[Obstructions beyond $\mathcal W_{\mathrm{row}}$ and unrestricted binary grammars]
+  Can the interval-partition and splicing methodology of Theorem~\ref{thm:lower-bounds}(ii)--(iii) be extended beyond $\mathcal W_{\mathrm{row}}$ to separate recognized language classes rather than grammar presentations, or to handle unrestricted binary grammars whose record graphs form dense cliques across the data block?
+\end{openprob}
+
+\begin{openprob}[Canonical arithmetic log-volume families]
+  Does the canonical local log-volume family selected by \code{LocalLogVolumeFamily.nonempty} in~\cite{abclean} satisfy the additivity criterion~\eqref{eq:add-crit}, or does it already exhibit a nonzero additivity defect without passing to the three-component mixture $J'$ of Theorem~\ref{thm:builds-nonadd}(i)?
+\end{openprob}
+
+\subsection{Scope, boundaries, and Lean~4 formal verification}
+
+Three methodological boundaries are explicit throughout the project:
+\begin{enumerate}
+  \item \textbf{Formal verification scope.} The companion Lean~4.36.0 project (with Mathlib~v4.36.0, \code{abc-lean}~\cite{abclean} rev.~\code{6b1a33c}, and \code{lean-np-complete} v0.7.0) verifies \textbf{212 modules} (178 core modules, 24 in \code{Side}, 10 in \code{UniformTests}), checking \textbf{12,196 theorem roots} and replaying \textbf{141,956 reachable declarations} in an empty kernel environment (\code{Replay234.lean} / \code{python3 verify234.py}). Zero instances of \code{sorry}, \code{admit}, \code{axiom}, \code{unsafe}, or \code{native\_decide} occur; only the three standard Lean axioms \code{[propext, Classical.choice, Quot.sound]} are used.
+  \item \textbf{Strict dependency isolation.} The adelic model construction (\code{AdelicRecords}) never imports the upstream model-existence modules of \code{abc-lean}; the dependency closure of \code{AdelicRecords.read} excludes both Markov--Kakutani separation and the Zorn path, relying solely on the Hadamard consistency bound.
+  \item \textbf{External MSO boundary.} Only Theorem~\ref{thm:lower-bounds}(i) relies on the external MSO Feferman--Vaught composition hypothesis and lies outside the Lean replay; Theorem~\ref{thm:lower-bounds}(ii)--(iii) provides an independent, completely elementary, Lean-verified strengthening.
+\end{enumerate}
+
+% ============================================================================
+\begin{thebibliography}{9}
+
+\bibitem{ttg-full}
+\emph{Tense-Transcending Grammars and Self-Observing Transitions: Global Identity, Simultaneous Minimality, and Uniform Realization}, Revised English Edition (General-Definition Edition, aligned with Lean~4 integrated edition~v6), December 2026.
+
+\bibitem{feferman-vaught}
+S.~Feferman and R.~L.~Vaught, \emph{The first order properties of products of algebraic systems}, Fundamenta Mathematicae \textbf{47} (1959), 57--103.
+
+\bibitem{immerman}
+N.~Immerman, \emph{Relational queries computable in polynomial time}, Information and Control \textbf{68} (1986), no.~1--3, 86--104.
+
+\bibitem{rota}
+G.-C.~Rota, \emph{On the foundations of combinatorial theory I. Theory of M\"obius functions}, Zeitschrift f\"ur Wahrscheinlichkeitstheorie und Verwandte Gebiete \textbf{2} (1964), 340--368.
+
+\bibitem{saha}
+A.~Saha (with Astra~6.3), \emph{Adelic heights on subspaces and filtrations}, Reading Note~04, version~3, December 2026.
+
+\bibitem{abclean}
+L.~Sernau, \code{abc-lean}: \emph{Lean~4 formalization of adelic models on definable subspaces}, revision \code{6b1a33c}, 2026.
+
+\bibitem{tukey}
+J.~W.~Tukey, \emph{Convergence and Uniformity in Topology}, Annals of Mathematics Studies, vol.~2, Princeton University Press, Princeton, NJ, 1940.
+
+\bibitem{vardi}
+M.~Y.~Vardi, \emph{The complexity of relational query languages}, Proceedings of the 14th Annual ACM Symposium on Theory of Computing (STOC), 1982, pp.~137--146.
+
+\end{thebibliography}
+
+\end{document}

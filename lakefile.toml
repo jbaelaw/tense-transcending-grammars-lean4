@@ -1,0 +1,55 @@
+# Standalone extraction and direct height replacement. Based on abc-lean,
+# commit 6b1a33c1a32933e35fb9584b09ac00f74f4eea16. See NOTICE.
+name = "ttg_note"
+defaultTargets = ["TTG","TTG.Adelic","InvariantPrices","AdelicRecords","Note","Note.Applications","Note.Statement","Note.States","Note.Trace","Note.Packing","Note.Addenda","Note.Asymptotic","Note.ProblemFive","Side.Prices","Side.Budget","Side.Decision","Side.Uniform","Side.Tree","Side.PhaseCount","Side.PricePairs","Side.TraceBound"]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.concreteInstances = false
+
+[[require]]
+name = "np-complete"
+path = "vendor/np-complete"
+
+[[lean_lib]]
+name = "ArithmeticBlocks"
+
+[[lean_lib]]
+name = "New"
+
+[[lean_lib]]
+name = "InvariantPrices"
+leanOptions = {autoImplicit = true}
+
+[[lean_lib]]
+name = "AdelicRecords"
+
+[[lean_lib]]
+name = "TTG"
+leanOptions = {maxSynthPendingDepth = 8}
+
+[[lean_lib]]
+name = "WordRule"
+leanOptions = {autoImplicit = true, maxSynthPendingDepth = 3}
+
+[[lean_lib]]
+name = "EtaVoyage"
+leanOptions = {autoImplicit = true, maxSynthPendingDepth = 3}
+
+[[lean_lib]]
+name = "UniversalSatNote"
+leanOptions = {autoImplicit = true, maxSynthPendingDepth = 3}
+
+[[lean_lib]]
+name = "Note"
+leanOptions = {maxSynthPendingDepth = 12}
+
+[[lean_lib]]
+name = "Side"
+leanOptions = {maxSynthPendingDepth = 12}
+
+[[lean_lib]]
+name = "UniformTests"
+leanOptions = {autoImplicit = true, maxSynthPendingDepth = 12}

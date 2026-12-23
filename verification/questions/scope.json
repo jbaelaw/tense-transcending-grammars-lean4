@@ -1,0 +1,86 @@
+{
+  "Side.PriceLaw.problem_two": [
+    "Side.PriceLaw.cheap_iff",
+    "Side.PriceLaw.additivity",
+    "Side.PriceLaw.lower",
+    "Note.Arithmetic.minimum",
+    "GlobalLattices.Builds",
+    "Prices.maximum_difference"
+  ],
+  "Side.PriceLaw.payment": [
+    "Side.Fold.one_certificate",
+    "Side.Actual.absorb",
+    "GlobalLattices.Builds"
+  ],
+  "Side.PriceLaw.problem_three": [
+    "Side.Actual.no_penalty",
+    "Side.Actual.transfer",
+    "Side.Fold.below",
+    "Side.Fresh.fixed",
+    "Side.Fresh.onProfile",
+    "Side.Fold.enlarge",
+    "Note.Directed.rate_mono"
+  ],
+  "Side.Actual.budget": [
+    "Side.Actual.normalize",
+    "Side.Actual.absorb",
+    "Side.Actual.tag_stack",
+    "GlobalLattices.Builds"
+  ],
+  "Side.Actual.trace_bound": [
+    "Side.Actual.budget",
+    "Side.Actual.support_bound",
+    "Note.Pricing.Trace.eliminate"
+  ],
+  "Side.Decision.modulus": [],
+  "Side.Decision.primitive": [
+    "Nat.Partrec.Code.primrec_evaln"
+  ],
+  "Side.Decision.not_enumerable": [
+    "Side.Decision.answer",
+    "Note.Statement.builds",
+    "ComputablePred.halting_problem_not_re"
+  ],
+  "Side.Decision.fixed_block": [
+    "Side.Decision.answer",
+    "Note.Statement.builds",
+    "ComputablePred.halting_problem"
+  ],
+  "Side.Experiment.problem_four": [
+    "Side.Experiment.included",
+    "Side.Experiment.Dense.unbounded",
+    "Side.Experiment.Dense.broad",
+    "Side.Experiment.excluded",
+    "Side.Experiment.binding",
+    "Side.Experiment.exists_device",
+    "Side.Board.realize",
+    "Side.Experiment.mix_word",
+    "Side.Panels.fromWidth",
+    "Side.counting",
+    "Side.Cut.certify_iff",
+    "Side.Bounded.holds"
+  ],
+  "Side.Experiment.strict_tree": [
+    "Side.Decomposition.elimination",
+    "Side.Experiment.Dense.unbounded"
+  ],
+  "Side.Experiment.simultaneous": [
+    "TraceFO.cover_program",
+    "TraceFO.pool_sound",
+    "TraceFO.stages_correct",
+    "TraceFO.run_correct",
+    "Side.Experiment.same_pool",
+    "Side.Experiment.covered_card",
+    "Side.counting",
+    "Side.Experiment.binding"
+  ],
+  "Side.Experiment.not_exact": [
+    "Side.Experiment.excluded"
+  ],
+  "TTG.SideReview.builds_pair_test": [
+    "TTG.SideReview.defect_iff_swap"
+  ],
+  "TTG.SideReview.Cube.count_rigidity": [
+    "TTG.SideReview.Cube.quarter"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "v5_lean_unchanged": 607,
+  "side_matched": [
+    "UniformTests/Codes.lean",
+    "UniformTests/Cover.lean",
+    "UniformTests/Evaluator.lean",
+    "UniformTests/Leaf.lean",
+    "UniformTests/Machine.lean",
+    "UniformTests/Match.lean",
+    "UniformTests/Normal.lean",
+    "UniformTests/Run.lean",
+    "UniformTests/Semantics.lean",
+    "UniformTests/Trace.lean"
+  ],
+  "supplements": [
+    "Side/PhaseCount.lean",
+    "Side/PricePairs.lean"
+  ],
+  "added": [
+    "Side/Actual.lean",
+    "Side/Bound.lean",
+    "Side/Budget.lean",
+    "Side/Counting.lean",
+    "Side/Cut.lean",
+    "Side/Decision.lean",
+    "Side/Fold.lean",
+    "Side/Formula.lean",
+    "Side/Fresh.lean",
+    "Side/Layout.lean",
+    "Side/Panels.lean",
+    "Side/Partitions.lean",
+    "Side/Prices.lean",
+    "Side/Pulse.lean",
+    "Side/Rows.lean",
+    "Side/Splice.lean",
+    "Side/Strict.lean",
+    "Side/TestNet.lean",
+    "Side/TraceBound.lean",
+    "Side/Tree.lean",
+    "Side/Uniform.lean",
+    "Side/Wires.lean"
+  ],
+  "new_source_theorem_lines": 141,
+  "parent_sha256": "5bbd0e45a55cfb9f387d8b01ed1dfa0e2e6cb7daf21aba89785f0f3e317877e9"
+}

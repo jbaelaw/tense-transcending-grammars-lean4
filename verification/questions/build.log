@@ -1,0 +1,490 @@
+⚠ [1519/1548] Replayed EtaVoyage.Tense
+warning: EtaVoyage/Tense.lean:3:0: 'Mathlib.Data.Set.Lattice' has been deprecated: please replace this import by
+
+import Mathlib.Data.Set.Lattice.Bounded
+import Mathlib.Data.Set.Lattice.Disjoint
+import Mathlib.Data.Set.Lattice.Image
+import Mathlib.Data.Set.Lattice.Indexed
+import Mathlib.Data.Set.Lattice.Order
+⚠ [2888/2980] Replayed UniversalSatNote.Machine.Table
+warning: UniversalSatNote/Machine/Table.lean:29:37: This simp argument is unused:
+  Nat.mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slots]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [19181/19290] Replayed TTG.Adelic
+info: TTG/Adelic.lean:103:0: 'TTG.Adelic.exists_for_all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TTG/Adelic.lean:104:0: 'TTG.Adelic.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TTG/Adelic.lean:105:0: 'TTG.Adelic.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19276/19360] Replayed Note.ProblemFive
+info: Note/ProblemFive.lean:501:0: def Note.ProblemFive.UnitLaw.{u_1} : {I : Type u_1} → [DecidableEq I] → (Finset I → Prop) → Finset I → Prop :=
+fun {I} [DecidableEq I] J B =>
+  (TTG.Top.zeta B).det = 1 ∧
+    TTG.Top.H J B =
+        (TTG.Top.zeta B * Matrix.diagonal fun R => Note.ProblemFive.mobius J B ↑R) * (TTG.Top.zeta B).transpose ∧
+      (TTG.Top.H J B).det = ∏ R ∈ TTG.Top.proper B, Note.ProblemFive.mobius J B R ∧
+        (∀ R ⊆ B, Note.ProblemFive.mobius J B R = if J R then -TTG.Top.reducedEuler (TTG.Top.link J B R) else 0) ∧
+          (|(TTG.Top.H J B).det| = 1 ↔ Note.ProblemFive.minimalZero J B) ∧
+            (TTG.Top.H J B).det = if Note.ProblemFive.minimalZero J B then if B.card = 1 then 1 else -1 else 0
+info: Note/ProblemFive.lean:502:0: def Note.ProblemFive.HomologyLaw.{u_1} : {I : Type u_1} →
+  [DecidableEq I] → (J : Finset I → Prop) → Finset I → TTG.Top.Down J → Prop :=
+fun {I} [DecidableEq I] J B d =>
+  Nonempty (↥(TTG.Top.Relative ℤ J B) ≃ₗ[ℤ] TTG.Top.Reduced ℤ B d) ∧
+    (Note.ProblemFive.minimalZero J B →
+        Nonempty (↥(TTG.Top.Relative ℤ J B) ≃ₗ[ℤ] ℤ) ∧
+          Nonempty (TTG.Top.Reduced ℤ B d ≃ₗ[ℤ] ℤ) ∧
+            ∃ z, ↑↑z = 1 ∧ ∀ (p q : ℕ), Nat.Prime p → 0 < q → (Note.ProblemFive.reduceCoeff (p ^ q)) z ≠ 0) ∧
+      (¬Note.ProblemFive.minimalZero J B →
+          Subsingleton ↥(TTG.Top.Relative ℤ J B) ∧ Subsingleton (TTG.Top.Reduced ℤ B d)) ∧
+        |(TTG.Top.H J B).det| = ↑(Module.finrank ℤ ↥(TTG.Top.Relative ℤ J B)) ∧
+          ∀ (n : ℤ) (x : ↥(TTG.Top.Relative ℤ J B)), n ≠ 0 → n • x = 0 → x = 0
+info: Note/ProblemFive.lean:503:0: def Note.ProblemFive.OrderClaims.{u, v, w} : Prop :=
+∀ (G : Type u) (Y : Type v) (A : Type w) [inst : Group G] [inst_1 : AddCommMonoid A] [inst_2 : DistribMulAction G A]
+  (M : TTG.System G Y A),
+  (∀ (π : TTG.Visit (Y × ℚ)), M.η π ∈ M.H) ∧
+    (Set.range M.η = {h | M.Minimal h} ∧ ∀ h ∈ M.H, ∃ π, M.η π ≤ h) ∧
+      (∀ (π : TTG.Visit (TTG.System.Q Y)) (t : TTG.System.Q Y),
+          M.emptyJ t ∧ ¬M.J π t ↔ ∃ B, t ∈ B ∧ 2 ≤ B.card ∧ ↑B \ {t} ⊆ M.prior π t ∧ M.K B = {P | P ⊂ B}) ∧
+        ∀ [inst_3 : Add Y],
+          (∀ (a b : Y), M.tag (a + b) = M.tag a + M.tag b) →
+            ((∀ (a b : Y), M.defect a b = 0) ↔ M.Sim) ∧
+              (M.m ∈ M.H ↔ M.Sim) ∧
+                ((∃ π, M.Agree π) ↔ M.Sim) ∧
+                  ((∀ (π : TTG.Visit (TTG.System.Q Y)), M.Agree π) ↔ M.Sim) ∧ (M.OrdIndependent ↔ M.Sim)
+info: Note/ProblemFive.lean:504:0: def Note.ProblemFive.GrammarClaims : Prop :=
+(∀ (f : Note.Word → Bool), TTG.Poly id f ↔ ∃ g, ∀ (x : TTG.Bits), g.run x = f x) ∧
+  {L | ∃ g, ∀ (x : TTG.Bits), g.run x = true ↔ L x} = TTG.P ∧
+    (TTG.P = TTG.NP ↔ Note.Decide) ∧
+      (TTG.P = TTG.NP ↔ Note.WeakChoice) ∧
+        (TTG.P = TTG.NP ↔ Note.Shift) ∧
+          (TTG.P = TTG.NP ↔ Note.Direct) ∧
+            (TTG.P = TTG.NP ↔ Note.X) ∧
+              (TTG.P = TTG.NP ↔ Note.Actions) ∧ (TTG.P = TTG.NP ↔ Note.Vanishing) ∧ (TTG.P = TTG.NP ↔ Note.Zero)
+info: Note/ProblemFive.lean:505:0: def Note.ProblemFive.TopologyClaims : Prop :=
+∀ {n : ℕ} (F : EtaVoyage.Formula n) (u : EtaVoyage.Tense n),
+  EtaVoyage.viable F u →
+    (∀ (B : Finset (Fin n × Bool)),
+        Note.ProblemFive.CompatibleLiterals u B →
+          Note.ProblemFive.UnitLaw (TTG.Boolean.joint F u) B ∧
+            Note.ProblemFive.HomologyLaw (TTG.Boolean.joint F u) B ⋯) ∧
+      ∀ (z : EtaVoyage.Assignment n),
+        u.Extends z →
+          (TTG.Boolean.Truth F u).toNat - (F z).toNat =
+            if Nontrivial (Note.ProblemFive.Errors (TTG.Boolean.joint F u) (TTG.Boolean.literals u z)) then 1 else 0
+info: Note/ProblemFive.lean:506:0: def Note.ProblemFive.RankClaims.{k} : Prop :=
+Nonempty Note.ProblemFive.Listing ∧
+  (∀ (c : Note.ProblemFive.Circuit) (g : TTG.Grammar),
+      Note.ProblemFive.V c g = 1 ↔ Note.reads g.run ↑c = TTG.Boolean.Truth (↑c).value) ∧
+    (∀ (L : Note.ProblemFive.Listing),
+        L.m 0 = 1 ∧
+          (∀ (n : ℕ), IsLeast {b | 1 ≤ b ∧ L.M n b = 1} (L.m n)) ∧
+            (∀ (n b : ℕ), L.cumulative n b ↔ ∃ j < b, ∏ c ∈ L.D n, Note.ProblemFive.V c (L.grammars j) = 1) ∧
+              ∀ (K : Type k) [inst : Field K],
+                (∀ (N : ℕ), L.rank K N = 1 + ∑ n ∈ Finset.range N, L.δ n) ∧ (Note.X ↔ L.infiniteRank K < ⊤)) ∧
+      (Note.X ↔ ∃ D, TTG.MaximalMember (Set.range Note.ProblemFive.passSet) D)
+info: Note/ProblemFive.lean:507:0: Note.ProblemFive.problem_five.{u, v, w, k} :
+  Note.ProblemFive.OrderClaims ∧
+    Note.ProblemFive.GrammarClaims ∧ Note.ProblemFive.TopologyClaims ∧ Note.ProblemFive.RankClaims
+info: Note/ProblemFive.lean:508:0: 'Note.ProblemFive.problem_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:509:0: Note.ProblemFive.OrderClaims.{u, v, w} : Prop
+info: Note/ProblemFive.lean:510:0: 'Note.ProblemFive.OrderClaims' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:511:0: Note.ProblemFive.GrammarClaims : Prop
+info: Note/ProblemFive.lean:512:0: 'Note.ProblemFive.GrammarClaims' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:513:0: Note.ProblemFive.TopologyClaims : Prop
+info: Note/ProblemFive.lean:514:0: 'Note.ProblemFive.TopologyClaims' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:515:0: Note.ProblemFive.RankClaims.{k} : Prop
+info: Note/ProblemFive.lean:516:0: 'Note.ProblemFive.RankClaims' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:517:0: Note.ProblemFive.orders.{u, v, w} : Note.ProblemFive.OrderClaims
+info: Note/ProblemFive.lean:518:0: 'Note.ProblemFive.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:519:0: Note.ProblemFive.grammars : Note.ProblemFive.GrammarClaims
+info: Note/ProblemFive.lean:520:0: 'Note.ProblemFive.grammars' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:521:0: Note.ProblemFive.minimal_iff.{u_1} {I : Type u_1} [DecidableEq I] {J : Finset I → Prop} {B : Finset I}
+  (d : TTG.Top.Down J) : Note.ProblemFive.minimalZero J B ↔ TTG.Top.Missing J B
+info: Note/ProblemFive.lean:522:0: 'Note.ProblemFive.minimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:523:0: Note.ProblemFive.coefficient_eq.{u_1} {I : Type u_1} [DecidableEq I] {J : Finset I → Prop} {B R : Finset I}
+  (h : R ⊆ B) : Note.ProblemFive.mobius J B R = TTG.Top.coeff J B R
+info: Note/ProblemFive.lean:524:0: 'Note.ProblemFive.coefficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:525:0: Note.ProblemFive.unit.{u_1} {I : Type u_1} [DecidableEq I] {J : Finset I → Prop} {B : Finset I} (d : TTG.Top.Down J)
+  (ne : B.Nonempty) : Note.ProblemFive.UnitLaw J B
+info: Note/ProblemFive.lean:526:0: 'Note.ProblemFive.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:527:0: Note.ProblemFive.reduceCoeff.{u_1} {I : Type u_1} [DecidableEq I] {J : Finset I → Prop} {B : Finset I} (N : ℕ) :
+  ↥(TTG.Top.Relative ℤ J B) →+ ↥(TTG.Top.Relative (ZMod N) J B)
+info: Note/ProblemFive.lean:528:0: 'Note.ProblemFive.reduceCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:529:0: Note.ProblemFive.homology.{u_1} {I : Type u_1} [DecidableEq I] {J : Finset I → Prop} {B : Finset I} (d : TTG.Top.Down J)
+  (ne : B.Nonempty) : Note.ProblemFive.HomologyLaw J B d
+info: Note/ProblemFive.lean:530:0: 'Note.ProblemFive.homology' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:531:0: Note.ProblemFive.direct_sum.{u_1} {I : Type u_1} [DecidableEq I] {J : Finset I → Prop} {D : Finset I} :
+  Nontrivial (Note.ProblemFive.Errors J D) ↔ Nontrivial (TTG.Top.ObstructionGroup J D)
+info: Note/ProblemFive.lean:532:0: 'Note.ProblemFive.direct_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:533:0: Note.ProblemFive.literal_set {n : ℕ} (u : EtaVoyage.Tense n) (z : EtaVoyage.Assignment n) {B : Finset (Fin n × Bool)}
+  (h : B.Nonempty) (s : B ⊆ TTG.Boolean.literals u z) : Note.ProblemFive.CompatibleLiterals u B
+info: Note/ProblemFive.lean:534:0: 'Note.ProblemFive.literal_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:535:0: Note.ProblemFive.error_identity {n : ℕ} (F : EtaVoyage.Formula n) (u : EtaVoyage.Tense n) (ok : EtaVoyage.viable F u)
+  (z : EtaVoyage.Assignment n) :
+  u.Extends z →
+    (TTG.Boolean.Truth F u).toNat - (F z).toNat =
+      if Nontrivial (Note.ProblemFive.Errors (TTG.Boolean.joint F u) (TTG.Boolean.literals u z)) then 1 else 0
+info: Note/ProblemFive.lean:536:0: 'Note.ProblemFive.error_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:537:0: Note.ProblemFive.topology {n : ℕ} (F : EtaVoyage.Formula n) (u : EtaVoyage.Tense n) (ok : EtaVoyage.viable F u) :
+  (∀ (B : Finset (Fin n × Bool)),
+      Note.ProblemFive.CompatibleLiterals u B →
+        Note.ProblemFive.UnitLaw (TTG.Boolean.joint F u) B ∧ Note.ProblemFive.HomologyLaw (TTG.Boolean.joint F u) B ⋯) ∧
+    ∀ (z : EtaVoyage.Assignment n),
+      u.Extends z →
+        (TTG.Boolean.Truth F u).toNat - (F z).toNat =
+          if Nontrivial (Note.ProblemFive.Errors (TTG.Boolean.joint F u) (TTG.Boolean.literals u z)) then 1 else 0
+info: Note/ProblemFive.lean:538:0: 'Note.ProblemFive.topology' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:539:0: Note.ProblemFive.test_spec (c : Note.ProblemFive.Circuit) (g : TTG.Grammar) :
+  Note.ProblemFive.V c g = 1 ↔ Note.reads g.run ↑c = TTG.Boolean.Truth (↑c).value
+info: Note/ProblemFive.lean:540:0: 'Note.ProblemFive.test_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:541:0: Note.ProblemFive.test_bit (c : Note.ProblemFive.Circuit) (g : TTG.Grammar) :
+  Note.ProblemFive.V c g = 0 ∨ Note.ProblemFive.V c g = 1
+info: Note/ProblemFive.lean:542:0: 'Note.ProblemFive.test_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:543:0: Note.ProblemFive.passes (c : Note.ProblemFive.Circuit) (g : TTG.Grammar) :
+  c ∈ Note.ProblemFive.passSet g ↔
+    ∀ (u : EtaVoyage.Tense (↑c).n), g.run (Note.query (↑c) u) = Note.total (Note.query (↑c) u)
+info: Note/ProblemFive.lean:544:0: 'Note.ProblemFive.passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:545:0: Note.ProblemFive.universal : Note.X ↔ ∃ g, ∀ (c : Note.ProblemFive.Circuit), c ∈ Note.ProblemFive.passSet g
+info: Note/ProblemFive.lean:546:0: 'Note.ProblemFive.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:547:0: Note.ProblemFive.finite_agreement (g : TTG.Grammar) (s : Finset Note.Word) :
+  ∃ k, ∀ (x : TTG.Bits), k.run x = if x ∈ s then Note.total x else g.run x
+info: Note/ProblemFive.lean:548:0: 'Note.ProblemFive.finite_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:549:0: Note.ProblemFive.enlarge (g : TTG.Grammar) (s : Finset Note.ProblemFive.Circuit) :
+  ∃ h, Note.ProblemFive.passSet g ∪ ↑s ⊆ Note.ProblemFive.passSet h
+info: Note/ProblemFive.lean:550:0: 'Note.ProblemFive.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:551:0: Note.ProblemFive.pass_maximality : Note.X ↔ ∃ D, TTG.MaximalMember (Set.range Note.ProblemFive.passSet) D
+info: Note/ProblemFive.lean:552:0: 'Note.ProblemFive.pass_maximality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:553:0: Note.ProblemFive.listing_exists : Nonempty Note.ProblemFive.Listing
+info: Note/ProblemFive.lean:554:0: 'Note.ProblemFive.listing_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:555:0: Note.ProblemFive.Listing.min_spec (L : Note.ProblemFive.Listing) (n : ℕ) : IsLeast {b | 1 ≤ b ∧ L.M n b = 1} (L.m n)
+info: Note/ProblemFive.lean:556:0: 'Note.ProblemFive.Listing.min_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:557:0: Note.ProblemFive.Listing.initial (L : Note.ProblemFive.Listing) : L.m 0 = 1
+info: Note/ProblemFive.lean:558:0: 'Note.ProblemFive.Listing.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:559:0: Note.ProblemFive.Listing.product_test (L : Note.ProblemFive.Listing) (n j : ℕ) :
+  L.accepts n j ↔ ∏ c ∈ L.D n, Note.ProblemFive.V c (L.grammars j) = 1
+info: Note/ProblemFive.lean:560:0: 'Note.ProblemFive.Listing.product_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:561:0: Note.ProblemFive.Listing.feasible (L : Note.ProblemFive.Listing) (n : ℕ) : L.accepts n (L.first n)
+info: Note/ProblemFive.lean:562:0: 'Note.ProblemFive.Listing.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:563:0: Note.ProblemFive.Listing.cut (L : Note.ProblemFive.Listing) (n b : ℕ) : L.cumulative n b ↔ L.m n ≤ b
+info: Note/ProblemFive.lean:564:0: 'Note.ProblemFive.Listing.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:565:0: Note.ProblemFive.Listing.mono (L : Note.ProblemFive.Listing) : Monotone L.first
+info: Note/ProblemFive.lean:566:0: 'Note.ProblemFive.Listing.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:567:0: Note.ProblemFive.Listing.jump (L : Note.ProblemFive.Listing) (n : ℕ) : L.δ n = TTG.Staircase.jump L.first n
+info: Note/ProblemFive.lean:568:0: 'Note.ProblemFive.Listing.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:569:0: Note.ProblemFive.Listing.universal_bound (L : Note.ProblemFive.Listing) : Note.X ↔ ∃ b, ∀ (n : ℕ), L.first n ≤ b
+info: Note/ProblemFive.lean:570:0: 'Note.ProblemFive.Listing.universal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:571:0: Note.ProblemFive.Listing.finite_rows.{u_1} (L : Note.ProblemFive.Listing) (K : Type u_1) [Field K] (N : ℕ) :
+  L.rank K N = 1 + ∑ n ∈ Finset.range N, L.δ n
+info: Note/ProblemFive.lean:572:0: 'Note.ProblemFive.Listing.finite_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:573:0: Note.ProblemFive.Listing.finite_rank.{u_1} (L : Note.ProblemFive.Listing) (K : Type u_1) [Field K] :
+  Note.X ↔ L.infiniteRank K < ⊤
+info: Note/ProblemFive.lean:574:0: 'Note.ProblemFive.Listing.finite_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:575:0: Note.ProblemFive.Listing.field_independent.{u_1, u_2} (L : Note.ProblemFive.Listing) (K : Type u_1) [Field K]
+  (K' : Type u_2) [Field K'] (N : ℕ) : L.rank K N = L.rank K' N
+info: Note/ProblemFive.lean:576:0: 'Note.ProblemFive.Listing.field_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:577:0: Note.ProblemFive.second_order.{k} : Note.ProblemFive.RankClaims
+info: Note/ProblemFive.lean:578:0: 'Note.ProblemFive.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:579:0: TTG.System.record.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {A : Type u_3} [Group G] [AddCommMonoid A]
+  [DistribMulAction G A] (M : TTG.System G X A) (π : TTG.Visit (TTG.System.Q X)) :
+  M.η π ∈ M.H ∧
+    (∀ (t : TTG.System.Q X), M.ans π t = true ↔ ↑t.2 < M.η π t.1) ∧
+      ∀ (x : X), sInf (Prices.upperBits fun q => M.ans π (x, q)) = M.η π x
+info: Note/ProblemFive.lean:580:0: 'TTG.System.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:581:0: TTG.System.greedy_minimal.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {A : Type u_3} [Group G] [AddCommMonoid A]
+  [DistribMulAction G A] (M : TTG.System G X A) : Set.range M.η = {h | M.Minimal h} ∧ ∀ h ∈ M.H, ∃ π, M.η π ≤ h
+info: Note/ProblemFive.lean:582:0: 'TTG.System.greedy_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:583:0: TTG.System.divergence_bundle.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {A : Type u_3} [Group G] [AddCommMonoid A]
+  [DistribMulAction G A] (M : TTG.System G X A) (π : TTG.Visit (TTG.System.Q X)) (t : TTG.System.Q X) :
+  M.emptyJ t ∧ ¬M.J π t ↔ ∃ B, t ∈ B ∧ 2 ≤ B.card ∧ ↑B \ {t} ⊆ M.prior π t ∧ M.K B = {P | P ⊂ B}
+info: Note/ProblemFive.lean:584:0: 'TTG.System.divergence_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:585:0: TTG.System.sim_equiv.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {A : Type u_3} [Group G] [AddCommMonoid A]
+  [DistribMulAction G A] (M : TTG.System G X A) [Add X] (hom : ∀ (a b : X), M.tag (a + b) = M.tag a + M.tag b) :
+  ((∀ (a b : X), M.defect a b = 0) ↔ M.Sim) ∧
+    (M.m ∈ M.H ↔ M.Sim) ∧
+      ((∃ π, M.Agree π) ↔ M.Sim) ∧
+        ((∀ (π : TTG.Visit (TTG.System.Q X)), M.Agree π) ↔ M.Sim) ∧ (M.OrdIndependent ↔ M.Sim)
+info: Note/ProblemFive.lean:586:0: 'TTG.System.sim_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:587:0: TTG.lfp_p : {L | ∃ g, ∀ (x : TTG.Bits), g.run x = true ↔ L x} = TTG.P
+info: Note/ProblemFive.lean:588:0: 'TTG.lfp_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:589:0: Note.main_equiv : TTG.P = TTG.NP ↔ Note.X
+info: Note/ProblemFive.lean:590:0: 'Note.main_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:591:0: Note.nine :
+  (TTG.P = TTG.NP ↔ Note.Decide) ∧
+    (TTG.P = TTG.NP ↔ Note.WeakChoice) ∧
+      (TTG.P = TTG.NP ↔ Note.Shift) ∧
+        (TTG.P = TTG.NP ↔ Note.Direct) ∧
+          (TTG.P = TTG.NP ↔ Note.X) ∧
+            (TTG.P = TTG.NP ↔ Note.Actions) ∧ (TTG.P = TTG.NP ↔ Note.Vanishing) ∧ (TTG.P = TTG.NP ↔ Note.Zero)
+info: Note/ProblemFive.lean:592:0: 'Note.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:593:0: TTG.Top.factor.{u_1} {I : Type u_1} [DecidableEq I] (J : Finset I → Prop) (B : Finset I) :
+  TTG.Top.H J B = (TTG.Top.zeta B * Matrix.diagonal fun R => TTG.Top.coeff J B ↑R) * (TTG.Top.zeta B).transpose
+info: Note/ProblemFive.lean:594:0: 'TTG.Top.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:595:0: TTG.Top.unit_det.{u_1} {I : Type u_1} [DecidableEq I] {J : Finset I → Prop} {B : Finset I} (down : TTG.Top.Down J)
+  (nonempty : B.Nonempty) : (TTG.Top.H J B).det = if TTG.Top.Missing J B then if B.card = 1 then 1 else -1 else 0
+info: Note/ProblemFive.lean:596:0: 'TTG.Top.unit_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:597:0: TTG.Top.relative_reduced.{u_1, u_3} {I : Type u_1} [DecidableEq I] {J : Finset I → Prop} {B : Finset I} (R : Type u_3)
+  [CommRing R] (down : TTG.Top.Down J) (ne : B.Nonempty) : ↥(TTG.Top.Relative R J B) ≃ₗ[R] TTG.Top.Reduced R B down
+info: Note/ProblemFive.lean:598:0: 'TTG.Top.relative_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:599:0: TTG.Top.rank_det.{u_1} {I : Type u_1} [DecidableEq I] {J : Finset I → Prop} {B : Finset I} (down : TTG.Top.Down J)
+  (ne : B.Nonempty) : |(TTG.Top.H J B).det| = ↑(Module.finrank ℤ ↥(TTG.Top.Relative ℤ J B))
+info: Note/ProblemFive.lean:600:0: 'TTG.Top.rank_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/ProblemFive.lean:601:0: TTG.Boolean.return_error {n : ℕ} (F : EtaVoyage.Formula n) (u : EtaVoyage.Tense n) (ok : EtaVoyage.viable F u)
+  (z : EtaVoyage.Assignment n) (e : u.Extends z) :
+  (TTG.Boolean.Truth F u = true ∧ F z = false ↔
+      Nontrivial (TTG.Top.ObstructionGroup (TTG.Boolean.joint F u) (TTG.Boolean.literals u z))) ∧
+    (F z = false ↔ ∃ B ⊆ TTG.Boolean.literals u z, B.Nonempty ∧ |(TTG.Top.H (TTG.Boolean.joint F u) B).det| = 1)
+info: Note/ProblemFive.lean:602:0: 'TTG.Boolean.return_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19344/19360] Built Side.Pulse (9.7s)
+✔ [19354/19374] Built Side.Budget (14s)
+⚠ [19358/19410] Replayed Note.Addenda
+warning: Note/Addenda.lean:692:0: automatically included section variable(s) unused in theorem `Note.Schmidt.integer_matrix`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Note/Addenda.lean:1297:0: Note.Schmidt.splitLattice.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (T : E →ₗ[ℝ] F) (L : Submodule ℤ E)
+  [DiscreteTopology ↥(Note.Schmidt.integralImage T L)] :
+  ∃ e,
+    (∀ (z : ↥(Note.Schmidt.integralKernel T L)), e (z, 0) = (Note.Schmidt.includeKer T L) z) ∧
+      ∀ (w : ↥(Note.Schmidt.integralImage T L)), T ↑(e (0, w)) = ↑w
+info: Note/Addenda.lean:1298:0: 'Note.Schmidt.splitLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1299:0: Note.Schmidt.fullKernel.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (T : E →ₗ[ℝ] F)
+  (L : Submodule ℤ E) (sur : Function.Surjective ⇑T) [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  [DiscreteTopology ↥(Note.Schmidt.integralImage T L)] [DiscreteTopology ↥(Note.Schmidt.integralKernel T L)] :
+  IsZLattice ℝ (Note.Schmidt.integralKernel T L)
+info: Note/Addenda.lean:1300:0: 'Note.Schmidt.fullKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1301:0: Note.Schmidt.volume_factor.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (T : E →ₗ[ℝ] F)
+  [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F] (L : Submodule ℤ E) [DiscreteTopology ↥L]
+  [IsZLattice ℝ L] (sur : Function.Surjective ⇑T) [DiscreteTopology ↥(Note.Schmidt.integralKernel T L)]
+  [DiscreteTopology ↥(Note.Schmidt.integralImage T L)] :
+  ZLattice.covolume L MeasureTheory.volume * Note.Schmidt.jac T =
+    ZLattice.covolume (Note.Schmidt.integralKernel T L) MeasureTheory.volume *
+      ZLattice.covolume (Note.Schmidt.integralImage T L) MeasureTheory.volume
+info: Note/Addenda.lean:1302:0: 'Note.Schmidt.volume_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1303:0: Note.Schmidt.jac_nonzero_product.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (T : E →ₗ[ℝ] F) :
+  Note.Schmidt.jac T = Note.Schmidt.positiveProduct T
+info: Note/Addenda.lean:1304:0: 'Note.Schmidt.jac_nonzero_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1305:0: Note.Schmidt.identity.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (T : E →ₗ[ℝ] F)
+  [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F] (L : Submodule ℤ E) (B : Submodule ℤ F)
+  [DiscreteTopology ↥L] [IsZLattice ℝ L] [DiscreteTopology ↥B] [IsZLattice ℝ B] (sur : Function.Surjective ⇑T)
+  (maps : ∀ x ∈ L, T x ∈ B) :
+  Note.Schmidt.height (Note.Schmidt.integralKernel T L) + Note.Schmidt.index T L B + Note.Schmidt.height B =
+    Note.Schmidt.height L + Real.log (Note.Schmidt.positiveProduct T)
+info: Note/Addenda.lean:1306:0: 'Note.Schmidt.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1307:0: Note.Schmidt.truncation.{u_1} {B : Type u_1} [AddCommGroup B] (H : AddSubgroup B) (p n : ℕ) :
+  Nonempty (B ⧸ H ⊔ Note.Schmidt.multiples B p n ≃+ (B ⧸ H) ⧸ Note.Schmidt.multiples (B ⧸ H) p n)
+info: Note/Addenda.lean:1308:0: 'Note.Schmidt.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1309:0: Note.Schmidt.maximum_index.{u_1} (G : Type u_1) [AddCommGroup G] [Finite G] :
+  IsGreatest (Note.Schmidt.totals G) (Real.log ↑(Nat.card G))
+info: Note/Addenda.lean:1310:0: 'Note.Schmidt.maximum_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1311:0: Note.Schmidt.full_index.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] (T : E →ₗ[ℝ] F) (L : Submodule ℤ E) (B : Submodule ℤ F)
+  [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] [DiscreteTopology ↥L] [IsZLattice ℝ L]
+  [DiscreteTopology ↥B] [IsZLattice ℝ B] (sur : Function.Surjective ⇑T) (maps : ∀ x ∈ L, T x ∈ B) :
+  IsGreatest (Note.Schmidt.finiteValues (Note.Schmidt.subgroup T L B)) (Note.Schmidt.index T L B)
+info: Note/Addenda.lean:1312:0: 'Note.Schmidt.full_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1313:0: Note.Schmidt.intersection_volume.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] (T : E →ₗ[ℝ] F) (L : Submodule ℤ E) [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (A : Submodule ℝ E) [DiscreteTopology ↥L] [IsZLattice ℝ (Note.Schmidt.points L A)]
+  [DiscreteTopology ↥(Note.Schmidt.integralImage (Note.Schmidt.ontoImage T A) (Note.Schmidt.points L A))] :
+  Note.Schmidt.height (Note.Schmidt.integralKernel (Note.Schmidt.ontoImage T A) (Note.Schmidt.points L A)) =
+    Note.Schmidt.height (Note.Schmidt.points L (A ⊓ T.ker))
+info: Note/Addenda.lean:1314:0: 'Note.Schmidt.intersection_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1315:0: Note.Schmidt.schmidt.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] (T : E →ₗ[ℝ] F) (L : Submodule ℤ E) (B : Submodule ℤ F)
+  [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
+  [DiscreteTopology ↥L] [DiscreteTopology ↥B] (s : Set E) (gen : s ⊆ ↑L) (integral : ∀ x ∈ L, T x ∈ B) :
+  let A := span ℝ s;
+  let U := A ⊓ T.ker;
+  let C := Submodule.map T A;
+  have f := Note.Schmidt.ontoImage T A;
+  Note.Schmidt.height (Note.Schmidt.points L U) +
+        Note.Schmidt.fullIndex f (Note.Schmidt.points L A) (Note.Schmidt.points B C) +
+      Note.Schmidt.height (Note.Schmidt.points B C) =
+    Note.Schmidt.height (Note.Schmidt.points L A) + Real.log (∏ i ∈ f.singularValues.support, f.singularValues i)
+info: Note/Addenda.lean:1316:0: 'Note.Schmidt.schmidt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1317:0: Note.Schmidt.integral_span {ι : Type} [Fintype ι] (A : Submodule ℚ (ι → ℚ)) :
+  Note.Schmidt.realSpan A = span ℝ (Note.Schmidt.generating A)
+info: Note/Addenda.lean:1318:0: 'Note.Schmidt.integral_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1319:0: Note.Schmidt.integer_matrix {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (M : Matrix κ ι ℤ)
+  (A : Submodule ℚ (ι → ℚ)) :
+  let W := Note.Schmidt.realSpan A;
+  let U := W ⊓ (Note.Schmidt.realMatrix M).ker;
+  let C := Submodule.map (Note.Schmidt.realMatrix M) W;
+  have f := Note.Schmidt.ontoImage (Note.Schmidt.realMatrix M) W;
+  Note.Schmidt.height (Note.Schmidt.points (Note.Schmidt.grid ι) U) +
+        Note.Schmidt.fullIndex f (Note.Schmidt.points (Note.Schmidt.grid ι) W)
+          (Note.Schmidt.points (Note.Schmidt.grid κ) C) +
+      Note.Schmidt.height (Note.Schmidt.points (Note.Schmidt.grid κ) C) =
+    Note.Schmidt.height (Note.Schmidt.points (Note.Schmidt.grid ι) W) +
+      Real.log (∏ i ∈ f.singularValues.support, f.singularValues i)
+info: Note/Addenda.lean:1320:0: 'Note.Schmidt.integer_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1321:0: Note.DeterminantBounds.map_bound.{u_1, u_3} {I : Type u_1} [Fintype I] [DecidableEq I] {H : Type u_3}
+  [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] (T : H →ₗ[ℝ] EuclideanSpace ℝ I) (m : I → ℝ)
+  (mp : ∀ (i : I), 0 ≤ m i) (bound : ∀ (i : I) (x : H), |(T x).ofLp i| ≤ m i * ‖x‖) : T.normDet ≤ ∏ i, (1 + m i)
+info: Note/Addenda.lean:1322:0: 'Note.DeterminantBounds.map_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1323:0: Note.Schmidt.singular_size {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (M : Matrix κ ι ℤ)
+  (W : Submodule ℝ (Note.Schmidt.Euclid ι)) :
+  Real.log (Note.Schmidt.positiveProduct (Note.Schmidt.ontoImage (Note.Schmidt.realMatrix M) W)) ≤
+    Note.Schmidt.matrixSize M
+info: Note/Addenda.lean:1324:0: 'Note.Schmidt.singular_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1325:0: Note.Schmidt.grid_volume {ι : Type} [Fintype ι] (C : Submodule ℝ (Note.Schmidt.Euclid ι))
+  [IsZLattice ℝ (Note.Schmidt.points (Note.Schmidt.grid ι) C)] :
+  1 ≤ ZLattice.covolume (Note.Schmidt.points (Note.Schmidt.grid ι) C) MeasureTheory.volume
+info: Note/Addenda.lean:1326:0: 'Note.Schmidt.grid_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1327:0: Note.Schmidt.classical_inequality {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
+  (M : Matrix κ ι ℤ) (A : Submodule ℚ (ι → ℚ)) :
+  let W := Note.Schmidt.realSpan A;
+  let U := W ⊓ (Note.Schmidt.realMatrix M).ker;
+  let C := Submodule.map (Note.Schmidt.realMatrix M) W;
+  have f := Note.Schmidt.ontoImage (Note.Schmidt.realMatrix M) W;
+  ∀
+    v ∈
+      Note.Schmidt.finiteValues
+        (Note.Schmidt.subgroup f (Note.Schmidt.points (Note.Schmidt.grid ι) W)
+          (Note.Schmidt.points (Note.Schmidt.grid κ) C)),
+    Note.Schmidt.height (Note.Schmidt.points (Note.Schmidt.grid ι) U) + v ≤
+      Note.Schmidt.height (Note.Schmidt.points (Note.Schmidt.grid ι) W) + Note.Schmidt.matrixSize M
+info: Note/Addenda.lean:1328:0: 'Note.Schmidt.classical_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1329:0: Note.LocalIndex.length_card.{u_3, u_4} (R : Type u_3) (M : Type u_4) [CommRing R] [IsLocalRing R] [AddCommGroup M]
+  [Module R M] [Finite M] : Nat.card M = Nat.card (ResidueField R) ^ (length R M).toNat
+info: Note/Addenda.lean:1330:0: 'Note.LocalIndex.length_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1331:0: Note.LocalIndex.cokernelEquiv.{u_1, u_3, u_4} {R : Type u_1} [CommRing R] {X : Type u_3} {Y : Type u_4} [AddCommGroup X]
+  [Module R X] [AddCommGroup Y] [Module R Y] (f : X →ₗ[R] Y) (U : Submodule R X) (V : Submodule R Y)
+  (h : U ≤ comap f V) : (Y ⧸ f.range ⊔ V) ≃ₗ[R] (Y ⧸ V) ⧸ (Note.LocalIndex.residueMap f U V h).range
+info: Note/Addenda.lean:1332:0: 'Note.LocalIndex.cokernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1333:0: Note.LocalIndex.cardinal_index.{u_1, u_3, u_4} {R : Type u_1} [CommRing R] [IsLocalRing R] {X : Type u_3} {Y : Type u_4}
+  [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] (f : X →ₗ[R] Y) (U : Submodule R X) (V : Submodule R Y)
+  (h : U ≤ comap f V) [Fintype (Y ⧸ V)] :
+  Nat.card ((Y ⧸ V) ⧸ (Note.LocalIndex.residueMap f U V h).toAddMonoidHom.range) =
+    Nat.card (ResidueField R) ^ Note.LocalIndex.localLength f V
+info: Note/Addenda.lean:1334:0: 'Note.LocalIndex.cardinal_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1335:0: Note.LocalIndex.information.{u_1, u_3, u_4} {R : Type u_1} [CommRing R] [IsLocalRing R] {X : Type u_3} {Y : Type u_4}
+  [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] (f : X →ₗ[R] Y) (U : Submodule R X) (V : Submodule R Y)
+  (h : U ≤ comap f V) [Fintype (X ⧸ U)] [Fintype (Y ⧸ V)] (d D : ℕ) :
+  Real.log ↑(Nat.card (ResidueField R)) / ↑D * (↑(Note.LocalIndex.localLength f V) / ↑d) =
+    Note.Information.MI Note.Information.E
+        (Note.Information.coupled (Note.LocalIndex.residueMap f U V h).toAddMonoidHom) /
+      (↑d * ↑D)
+info: Note/Addenda.lean:1336:0: 'Note.LocalIndex.information' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1337:0: Note.IntegralLine.point (p r : ℕ) (z : ℤ × ℤ) : z ∈ Note.IntegralLine.lattice p r ↔ z.1 = z.2 * ↑p ^ r
+info: Note/Addenda.lean:1338:0: 'Note.IntegralLine.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1339:0: Note.IntegralLine.image (p r : ℕ) :
+  Submodule.map (LinearMap.fst ℤ ℤ ℤ) (Note.IntegralLine.lattice p r) = Ideal.span {↑p ^ r}
+info: Note/Addenda.lean:1340:0: 'Note.IntegralLine.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1341:0: Note.IntegralLine.ker (p r : ℕ) (hp : 0 < p) : Note.IntegralLine.ray p r ⊓ (LinearMap.fst ℚ ℚ ℚ).ker = ⊥
+info: Note/Addenda.lean:1342:0: 'Note.IntegralLine.ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1343:0: Note.IntegralLine.truncated_card (p r n : ℕ) : Nat.card (ℤ ⧸ Note.IntegralLine.cut p r n) = p ^ min r n
+info: Note/Addenda.lean:1344:0: 'Note.IntegralLine.truncated_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1345:0: Note.IntegralLine.local_depth.{u_1} (R : Type u_1) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] (r n : ℕ) :
+  length R (R ⧸ max (maximalIdeal R ^ r) (maximalIdeal R ^ n)) = ↑(min r n)
+info: Note/Addenda.lean:1346:0: 'Note.IntegralLine.local_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1347:0: Note.IntegralLine.size : Note.IntegralLine.projection.hadamardSize = Real.log 2
+info: Note/Addenda.lean:1348:0: 'Note.IntegralLine.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1349:0: Note.IntegralLine.lower (p r n : ℕ) (_hp : Nat.Prime p) (hr : r ≤ n) {a b : ℝ}
+  (law : b + Real.log ↑(Nat.card (ℤ ⧸ Note.IntegralLine.cut p r n)) ≤ a + Note.IntegralLine.projection.hadamardSize) :
+  ↑r * Real.log ↑p - Real.log 2 ≤ a - b
+info: Note/Addenda.lean:1350:0: 'Note.IntegralLine.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1351:0: Note.Smith.graph_image (L x y : ℕ) (u v : ℤ) :
+  (Note.Smith.rowOnGraphs L x y) (u, v) = ↑x • (2 * u, 0) + ↑y • (0, ↑L * v)
+info: Note/Addenda.lean:1352:0: 'Note.Smith.graph_image' depends on axioms: [propext, Quot.sound]
+info: Note/Addenda.lean:1353:0: Note.Smith.quotient_card (L x y : ℕ) :
+  Nat.card (Note.Smith.Pair ⧸ (Note.Smith.rowOnGraphs L x y).range) = 2 * x * (L * y)
+info: Note/Addenda.lean:1354:0: 'Note.Smith.quotient_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1355:0: Note.Smith.smith_two {a b : ℕ} (ha : 0 < a) (_hb : 0 < b) :
+  ∃ U V, U.det = 1 ∧ V.det = 1 ∧ U * !![↑a, 0; 0, ↑b] * V = !![↑(a.gcd b), 0; 0, ↑(a.lcm b)] ∧ a.gcd b ∣ a.lcm b
+info: Note/Addenda.lean:1356:0: 'Note.Smith.smith_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1357:0: Note.Smith.index_equality (L x y : ℕ) (lp : 0 < L) (xp : 0 < x) (yp : 0 < y) :
+  have I := Nat.card (Note.Smith.Pair ⧸ (Note.Smith.rowOnGraphs L x y).range);
+  Real.log ↑I / 2 = (1 - 1 / 2) * Real.log (2 * ↑x) + 1 / 2 * Real.log (↑L * ↑y) ∧
+    ∀ (p : ℕ), I.factorization p = (2 * x).factorization p + (L * y).factorization p
+info: Note/Addenda.lean:1358:0: 'Note.Smith.index_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1359:0: Note.Smith.examples :
+  (2 * 5).gcd (3 * 4) = 2 ∧
+    (2 * 5).lcm (3 * 4) = 60 ∧
+      (2 * 6).gcd (4 * 9) = 12 ∧
+        (2 * 6).lcm (4 * 9) = 36 ∧
+          (2 * 1).gcd (7 * 1) = 1 ∧ (2 * 1).lcm (7 * 1) = 14 ∧ (2 * 10).gcd (12 * 2) = 4 ∧ (2 * 10).lcm (12 * 2) = 120
+info: Note/Addenda.lean:1360:0: 'Note.Smith.examples' does not depend on any axioms
+info: Note/Addenda.lean:1361:0: Note.Revision.positive_all {J : Note.GaussianData.Family} (source : Note.RankTail.FromRanks J)
+  (ξ : Note.GaussianData.Vector) (v : Discrete.siteVariance ξ = 12) (a : ℝ) : 0 < Note.GaussianData.prob J ξ a
+info: Note/Addenda.lean:1362:0: 'Note.Revision.positive_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1363:0: Note.Revision.source_and_levels :
+  ∃ J,
+    Note.RankTail.FromRanks J ∧
+      (∀ (t : ℝ), 0 ≤ t → t ≤ 1 / 100 → Note.GaussianData.LowerTail J t ∧ ∃ H, Note.GaussianData.Mixed J H t) ∧
+        ∀ (ξ : Note.GaussianData.Vector),
+          Discrete.siteVariance ξ = 12 →
+            (∀ (a : ℝ), 0 < Note.GaussianData.prob J ξ a) ∧
+              (∀ (a : ℝ),
+                  Note.Candidate.Regular J ξ a →
+                    ∀ (H : Note.GaussianData.Family),
+                      Note.GaussianData.Mixed J H (Note.Candidate.weight J ξ a) → Note.Conclusion.Gap J ξ a H) ∧
+                ∀ (cutoff : ℝ),
+                  ∃ a > cutoff,
+                    Note.Candidate.Regular J ξ a ∧
+                      ∃ H, Note.GaussianData.Mixed J H (Note.Candidate.weight J ξ a) ∧ Note.Conclusion.Gap J ξ a H
+info: Note/Addenda.lean:1364:0: 'Note.Revision.source_and_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1365:0: Note.Revision.specified_level (J : Note.GaussianData.Family) (ξ : Note.GaussianData.Vector)
+  (data : Note.Candidate.Inputs J ξ) (a : ℝ) (reg : Note.Candidate.Regular J ξ a) (H : Note.GaussianData.Family)
+  (e : Note.GaussianData.Mixed J H (Note.Candidate.weight J ξ a)) : Note.Conclusion.Gap J ξ a H
+info: Note/Addenda.lean:1366:0: 'Note.Revision.specified_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1367:0: Note.Revision.no_arbitrary_mixture :
+  ¬∀ (J : Note.GaussianData.Family) (ξ : Note.GaussianData.Vector),
+      Discrete.siteVariance ξ = 12 →
+        ∀ (B a : ℝ),
+          a > B → Note.Candidate.Regular J ξ a → ∃ H, Note.GaussianData.Mixed J H (Note.Candidate.weight J ξ a)
+info: Note/Addenda.lean:1368:0: 'Note.Revision.no_arbitrary_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1369:0: Note.Revision.corrected_bounds {r s : ℝ} (rp : 0 < r) (sp : 0 < s) (h : 108 ≤ -Real.log r) (ratio : s ≤ r ^ (21 / 5))
+  (hd : Note.Threshold.dim r s (Note.Threshold.t0 r) < 1) :
+  (-Real.log r = 108 →
+      2 * Note.Threshold.t0 r * r * Real.log ↑(Note.Threshold.L (Note.Threshold.t0 r)) -
+            2 * Note.Threshold.E r s (Note.Threshold.t0 r) -
+          Note.Threshold.ent (Note.Threshold.dim r s (Note.Threshold.t0 r)) <
+        0) ∧
+    (118 ≤ -Real.log r →
+        0 <
+          2 * Note.Threshold.t0 r * r * Real.log ↑(Note.Threshold.L (Note.Threshold.t0 r)) -
+              2 * Note.Threshold.E r s (Note.Threshold.t0 r) -
+            Note.Threshold.ent (Note.Threshold.dim r s (Note.Threshold.t0 r))) ∧
+      0 <
+        2 * Note.Threshold.t0 r * r * Real.log ↑(Note.Threshold.L (Note.Threshold.t0 r)) -
+            2 *
+              (Note.Threshold.γ (Note.Threshold.t0 r) * Note.Threshold.col s +
+                Note.Threshold.t0 r * Note.Threshold.col r) -
+          Note.Threshold.ent (Note.Threshold.dim r s (Note.Threshold.t0 r))
+info: Note/Addenda.lean:1370:0: 'Note.Revision.corrected_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1371:0: Note.Revision.surplus_derivative {t : ℝ} (tp : 0 < t) (sm : t ≤ 1 / 1000000) :
+  ∃ d, 0 < d ∧ HasDerivAt (Note.Revision.surplus t) d 0
+info: Note/Addenda.lean:1372:0: 'Note.Revision.surplus_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Note/Addenda.lean:1373:0: Note.Revision.onePlus_fails {t : ℝ} (tp : 0 < t) (sm : t ≤ 1 / 1000000) :
+  ∀ᶠ (x : ℝ) in nhdsWithin 0 (Set.Ioi 0), 0 < Note.Revision.surplus t x
+info: Note/Addenda.lean:1374:0: 'Note.Revision.onePlus_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19360/19410] Built Side.Decision (5.2s)
+✔ [19388/19414] Built Side.Strict (12s)
+ℹ [19390/19414] Replayed Side.PhaseCount
+info: Side/PhaseCount.lean:127:0: 'TTG.SideReview.Cube.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Side/PhaseCount.lean:128:0: 'TTG.SideReview.Cube.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Side/PhaseCount.lean:129:0: 'TTG.SideReview.Cube.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Side/PhaseCount.lean:130:0: 'TTG.SideReview.Cube.count_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19392/19414] Built Side.PricePairs (195s)
+info: Side/PricePairs.lean:165:0: 'TTG.SideReview.firstWins_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Side/PricePairs.lean:166:0: 'TTG.SideReview.swap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Side/PricePairs.lean:167:0: 'TTG.SideReview.plan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Side/PricePairs.lean:168:0: 'TTG.SideReview.strict_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Side/PricePairs.lean:169:0: 'TTG.SideReview.common_min_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Side/PricePairs.lean:170:0: 'TTG.SideReview.defect_iff_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Side/PricePairs.lean:171:0: 'TTG.SideReview.additive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Side/PricePairs.lean:172:0: 'TTG.SideReview.builds_pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19394/19414] Built Side.Tree (11s)
+✔ [19411/19414] Built Side.TraceBound (71s)
+✔ [19413/19414] Built Side.Uniform (3.3s)
+Build completed successfully (19414 jobs).
